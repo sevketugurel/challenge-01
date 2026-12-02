@@ -1,0 +1,11 @@
+# Referans ortam (T3 Gemstone OS Minimal v2026.1 Ubuntu 22.04 + t3-gem-o1-edgeai 11.0)
+# numpy, opencv ve t3-onnxruntime (TIDLExecutionProvider destekli) paketlerini sistemde hazır sunar.
+# Üst akış PyPI `onnxruntime` kurulması sistemdeki `t3-onnxruntime` paketini gölgeleyebileceğinden
+# referans ortamda ek pip paketi zorunlu tutulmaz.
+#
+# Kart dışı geliştirme ortamında (macOS / x86_64 Linux) gerekirse sanal ortama manuel olarak
+# şu sabit sürümler kurulabilir:
+# numpy==1.26.4
+# onnxruntime==1.20.1
+# opencv-python-headless==4.10.0.84
+# Pillow==10.4.0

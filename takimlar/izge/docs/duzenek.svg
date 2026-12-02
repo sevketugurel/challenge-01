@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="İzge T3 Gemstone O1 Edge AI Mimari Düzeneği">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .card { fill: #1e293b; stroke: #38bdf8; stroke-width: 2; rx: 12; }
+      .card-alt { fill: #1e293b; stroke: #22c55e; stroke-width: 2; rx: 12; }
+      .card-warn { fill: #1e293b; stroke: #f59e0b; stroke-width: 2; rx: 12; }
+      .title { fill: #f8fafc; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 700; }
+      .sub { fill: #cbd5e1; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; }
+      .mono { fill: #7dd3fc; font-family: ui-monospace, monospace; font-size: 11px; }
+      .arrow { stroke: #94a3b8; stroke-width: 2.5; fill: none; marker-end: url(#head); }
+    </style>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="960" height="360"/>
+  <text x="32" y="38" class="title">İzge — T3 Gemstone O1 (AM67A / Edge AI 11.0) Çevrimdışı ve Ekransız Sayım Hattı</text>
+  <text x="32" y="58" class="sub">Tek giriş noktası (src/izge_demo.py): hem tek gerçek kare demosu hem de jüri degerlendir.sh ölçümü</text>
+
+  <rect class="card" x="32" y="92" width="200" height="150"/>
+  <text x="48" y="122" class="title">1. Girdi Kaynağı</text>
+  <text x="48" y="148" class="sub">• Sabit ahır kamerası</text>
+  <text x="48" y="168" class="sub">  (USB UVC / MIPI CSI)</text>
+  <text x="48" y="188" class="sub">• veya yerel kare /</text>
+  <text x="48" y="208" class="sub">  etiketli test-seti/</text>
+  <text x="48" y="228" class="mono">Offline · Ekransız</text>
+
+  <line class="arrow" x1="232" y1="167" x2="274" y2="167"/>
+
+  <rect class="card-alt" x="278" y="92" width="320" height="150"/>
+  <text x="296" y="122" class="title">2. T3 Gemstone O1 Çıkarım Motoru</text>
+  <text x="296" y="146" class="sub">• Ubuntu 22.04 Minimal v2026.1 + Edge AI 11.0</text>
+  <text x="296" y="166" class="sub">• ONNX Runtime (SHA256 doğrulamalı)</text>
+  <text x="296" y="186" class="sub">• Sabit RF-DETR: dets(cxcywh) + labels(logits)</text>
+  <text x="296" y="206" class="mono">Provider: auto → TIDL (hazırsa) / CPU</text>
+  <text x="296" y="226" class="mono">Kaynak xyxy · sınıf indeksi tanılamalı</text>
+
+  <line class="arrow" x1="598" y1="167" x2="640" y2="167"/>
+
+  <rect class="card" x="644" y="92" width="284" height="150"/>
+  <text x="662" y="122" class="title">3. Doğrulanabilir Çıktılar</text>
+  <text x="662" y="148" class="sub">• predict: sayım JSON + işaretli görsel</text>
+  <text x="662" y="168" class="sub">• evaluate (degerlendir.sh):</text>
+  <text x="662" y="188" class="mono">  $CIKTI_DIZINI/sonuc.json (count_mae)</text>
+  <text x="662" y="208" class="mono">  $CIKTI_DIZINI/rapor.json</text>
+  <text x="662" y="228" class="sub">• Model SHA, sağlayıcı, yükleme &amp; sıcak ms</text>
+
+  <rect class="card-warn" x="32" y="268" width="896" height="68"/>
+  <text x="48" y="294" class="title">TIDL Desteği ve Fiili Kanıt Ayrımı</text>
+  <text x="48" y="316" class="sub">Kod TIDLExecutionProvider ve TIDLCompilationProvider akışlarını destekler; RF-DETR Large için fiili TIDL kanıtı O1 / Edge AI 11.0 derlemesi</text>
+  <text x="48" y="330" class="sub">sonrasında raporlanır. Derleme operatör engelinde tıkanırsa somut hata kaydedilir ve SDK uyumlu CNN alternatifi ayrı ölçülür.</text>
+</svg>
