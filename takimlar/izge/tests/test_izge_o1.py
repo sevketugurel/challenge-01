@@ -422,6 +422,70 @@ class TestIzgeO1(unittest.TestCase):
             self.assertEqual(res_eval.returncode, 2, msg=res_eval.stderr)
             self.assertFalse((eval_out / "sonuc.json").exists())
 
+    def test_segmentation_detector_all_three_architectures_and_mask_overlay(self) -> None:
+        from izge_o1.seg_runtime import SegmentationDetector
+
+        class _FakeSegSession:
+            def __init__(self, outputs: list[tuple[str, np.ndarray]], hw: tuple[int, int] = (64, 64)) -> None:
+                self._outputs = outputs
+                self._hw = hw
+
+            def get_providers(self) -> list[str]:
+                return ["CPUExecutionProvider"]
+
+            def get_inputs(self) -> list[_DummyTensorMeta]:
+                return [_DummyTensorMeta(name="images", shape=[1, 3, self._hw[0], self._hw[1]])]
+
+            def get_outputs(self) -> list[_DummyTensorMeta]:
+                return [_DummyTensorMeta(name=n, shape=list(a.shape)) for n, a in self._outputs]
+
+            def run(self, output_names: list[str], feed: dict[str, np.ndarray]) -> list[np.ndarray]:
+                _ = (output_names, feed)
+                return [a.copy() for _, a in self._outputs]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            dummy_model = tmp_dir / "seg.onnx"
+            dummy_model.write_bytes(b"mock-seg-onnx")
+            rgb = np.full((48, 80, 3), 80, dtype=np.uint8)
+
+            # 1) YOLO26x-seg ([1, 300, 38] + [1, 32, 16, 16])
+            det26 = np.zeros((1, 300, 38), dtype=np.float32)
+            det26[0, 0, :6] = [16.0, 20.0, 48.0, 44.0, 0.88, 19.0]
+            det26[0, 0, 6] = 2.5
+            proto = np.full((1, 32, 16, 16), -1.0, dtype=np.float32)
+            proto[0, 0, 5:12, 4:12] = 3.0
+            s26 = SegmentationDetector(dummy_model, provider="cpu", class_index=19, session_factory=lambda _p: _FakeSegSession([("output0", det26), ("output1", proto)]))
+            self.assertEqual(s26.arch, "yolo26_seg")
+            out26 = s26.predict_rgb(rgb, score_threshold=0.3, include_masks=True)
+            self.assertEqual(out26["count"], 1)
+            self.assertGreater(out26["detections"][0]["mask_area_px"], 0)
+            saved_vis = render_annotated_image(rgb, out26["detections"], tmp_dir / "vis26.ppm", banner_text="yolo26")
+            self.assertTrue(saved_vis.is_file())
+
+            # 2) YOLO11x-seg ([1, 116, 20] + [1, 32, 16, 16])
+            det11 = np.zeros((1, 116, 20), dtype=np.float32)
+            det11[0, :4, 0] = [32.0, 32.0, 28.0, 20.0]  # cx, cy, w, h
+            det11[0, 4 + 19, 0] = 0.91
+            det11[0, 84, 0] = 2.5
+            s11 = SegmentationDetector(dummy_model, provider="cpu", class_index=19, session_factory=lambda _p: _FakeSegSession([("output0", det11), ("output1", proto)]))
+            self.assertEqual(s11.arch, "yolo11_seg")
+            out11 = s11.predict_rgb(rgb, score_threshold=0.3, include_masks=False)
+            self.assertEqual(out11["count"], 1)
+
+            # 3) RF-DETR-Seg-Large ([1, 10, 4] + [1, 10, 91] + [1, 10, 16, 16])
+            r_dets = np.zeros((1, 10, 4), dtype=np.float32)
+            r_dets[0, 0] = [0.5, 0.5, 0.4, 0.5]
+            r_lbl = np.full((1, 10, 91), -6.0, dtype=np.float32)
+            r_lbl[0, 0, 21] = 2.5
+            r_msk = np.full((1, 10, 16, 16), -2.0, dtype=np.float32)
+            r_msk[0, 0, 4:12, 4:12] = 2.0
+            srf = SegmentationDetector(dummy_model, provider="cpu", class_index=21, session_factory=lambda _p: _FakeSegSession([("dets", r_dets), ("labels", r_lbl), ("masks", r_msk)]))
+            self.assertEqual(srf.arch, "rfdetr_seg")
+            outrf = srf.predict_rgb(rgb, score_threshold=0.3, include_masks=False)
+            self.assertEqual(outrf["count"], 1)
+            self.assertGreater(outrf["detections"][0]["mask_area_px"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -25,9 +25,9 @@ from .runtime import (
     ModelChecksumError,
     ModelNotFoundError,
     ProviderUnavailableError,
-    RFDETRDetector,
     compute_sha256,
 )
+from .seg_runtime import SegmentationDetector as RFDETRDetector
 
 
 def _model_summary_dict(detector: RFDETRDetector, score_threshold: float, max_detections: int) -> dict[str, Any]:
@@ -75,25 +75,14 @@ def _cmd_predict(args: argparse.Namespace) -> int:
         score_threshold=args.threshold,
         max_detections=args.max_detections,
         bench_runs=args.runs,
+        include_masks=args.output_image is not None,
     )
 
-    payload: dict[str, Any] = {
-        "mode": "predict",
-        "image_file": Path(args.image).name,
-        "model": _model_summary_dict(detector, args.threshold, args.max_detections),
-        "warmup_ms": warmup_timings,
-        "count": pred["count"],
-        "detections": pred["detections"],
-        "source_image_size": pred["source_image_size"],
-        "label_diagnostics": pred["label_diagnostics"],
-        "timing_ms": pred["timing_ms"],
-        "annotated_image": None,
-    }
-
+    saved_img_str: str | None = None
     if args.output_image is not None:
         active_prov = detector.info.providers_active[0] if detector.info.providers_active else "unknown"
         banner = (
-            f"cow={pred['count']} | {active_prov} | "
+            f"cow={pred['count']} | {getattr(detector, 'arch', 'onnx')} | {active_prov} | "
             f"warm={pred['timing_ms']['inference_mean_ms']:.1f}ms | thr={args.threshold:.2f}"
         )
         saved_img = render_annotated_image(
@@ -102,7 +91,23 @@ def _cmd_predict(args: argparse.Namespace) -> int:
             output_path=args.output_image,
             banner_text=banner,
         )
-        payload["annotated_image"] = str(saved_img)
+        saved_img_str = str(saved_img)
+        for d in pred["detections"]:
+            d.pop("mask", None)
+
+    payload: dict[str, Any] = {
+        "mode": "predict",
+        "image_file": Path(args.image).name,
+        "model": _model_summary_dict(detector, args.threshold, args.max_detections),
+        "warmup_ms": warmup_timings,
+        "count": pred["count"],
+        "detections": pred["detections"],
+        "segmentation_summary": pred.get("segmentation_summary"),
+        "source_image_size": pred["source_image_size"],
+        "label_diagnostics": pred["label_diagnostics"],
+        "timing_ms": pred["timing_ms"],
+        "annotated_image": saved_img_str,
+    }
 
     if args.output_json is not None:
         args.output_json.parent.mkdir(parents=True, exist_ok=True)
@@ -145,6 +150,7 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
             score_threshold=args.threshold,
             max_detections=args.max_detections,
             bench_runs=1,
+            include_masks=annotated_dir is not None,
         )
         pred_count = int(pred["count"])
         gt_counts.append(sample.gt_count)
@@ -155,11 +161,13 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
         if annotated_dir is not None:
             active_prov = detector.info.providers_active[0] if detector.info.providers_active else "unknown"
             banner = (
-                f"pred={pred_count} gt={sample.gt_count} | {active_prov} | "
+                f"pred={pred_count} gt={sample.gt_count} | {getattr(detector, 'arch', 'onnx')} | {active_prov} | "
                 f"{pred['timing_ms']['inference_mean_ms']:.1f}ms"
             )
             out_img = annotated_dir / f"{sample.sample_id}.jpg"
             saved_ann = str(render_annotated_image(rgb, pred["detections"], out_img, banner_text=banner))
+            for d in pred["detections"]:
+                d.pop("mask", None)
 
         per_sample_records.append(
             {
@@ -170,6 +178,7 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
                 "pred_count": pred_count,
                 "abs_error": abs(pred_count - sample.gt_count),
                 "source_image_size": pred["source_image_size"],
+                "segmentation_summary": pred.get("segmentation_summary"),
                 "detections": pred["detections"],
                 "label_diagnostics": pred["label_diagnostics"],
                 "timing_ms": pred["timing_ms"],

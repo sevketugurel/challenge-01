@@ -23,7 +23,7 @@ for mod in ("numpy", "onnxruntime", "cv2", "PIL"):
         print(f"[izge/kurulum] {mod}=yok")
 PY
 
-MODEL_PATH="${IZGE_MODEL_PATH:-$TAKIM_DIZINI/model/rfdetr_large_cow.onnx}"
+MODEL_PATH="${IZGE_MODEL_PATH:-$TAKIM_DIZINI/model/yolo26x-seg.onnx}"
 if [ -f "$MODEL_PATH" ]; then
     echo "[izge/kurulum] ONNX modeli hazır: $MODEL_PATH"
 else

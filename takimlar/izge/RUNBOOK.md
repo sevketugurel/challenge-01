@@ -1,87 +1,78 @@
-# İzge · İlk T3 Gemstone O1 Oturumu Kılavuzu (Runbook)
+# İzge · T3 Gemstone O1 Segmentasyon ve Karşılaştırma Kılavuzu (Runbook)
 
-Bu kılavuz, **kendi T3 Gemstone O1** kartınızda (**T3 Gemstone OS Minimal v2026.1 · Ubuntu 22.04 + t3-gem-o1-edgeai 11.0**) internet, kamera ve ekran olmadan ilk hazırlık demosunu ve jüri provasını tek adımda çalıştırmak içindir.
+Bu kılavuz, **T3 Gemstone O1** kartınızda (**T3 Gemstone OS Minimal v2026.1 · Ubuntu 22.04 + t3-gem-o1-edgeai 11.0**) internet, kamera ve ekran olmadan **örneklem segmentasyonu (instance segmentation)** modellerini (`YOLO26x-seg`, `YOLO11x-seg`, `RF-DETR-Seg-Large`) tek komutla çalıştırmak, jüri provasını yürütmek ve sonuçları MLflow 3.9'a (`Runs` + `Registered Models` + `Traces` + maskeli gerçek kareler) aktarmak içindir.
 
-## 1. Dosya yerleşimi
+## 1. Doğrulanmış Segmentasyon ONNX Modelleri
 
-Yerel upstream kopyasındaki `olcum/` ve `takimlar/izge/` klasörlerini kartta `$HOME/izge-o1/` altına aynı yapıyla kopyalayın. Özel ONNX ağırlığını açık teslim klasörüne koymadan, kartta ayrı bir dizinde tutun:
+Kutu tabanlı modeller yerine tüm hat **piksel maskeli segmentasyon** üzerine kuruludur:
 
-- Takım kodu ve resmî ölçüm betikleri: `$HOME/izge-o1/` (`olcum/`, `takimlar/izge/`)
-- Özel ONNX ağırlığı (yalnız yerel diskte): `$HOME/izge-model/rfdetr-large.onnx`
-  - Mac'teki hazır kopya: `<izge-repo>/artifacts/gemstone-o1-local/rfdetr-large.onnx`
-  - Doğrulanmış ONNX SHA256: `510495a5c92a5559ff57cb2473773d2b76ba20775572dde3485ff3bf39d0fb48`
-  - Kaynak PyTorch checkpoint SHA256 (`experiments/rfdetr_det/cow.model.lock.json`): `7a4cc3e72b48407e522add9576dc3b1fc1cb7669f013805d5e607dd8ed91465f`
+| Model | ONNX Dosyası | Giriş | Sınıf İndeksi (`cow`) | Ön İşleme | Doğrulanmış ONNX SHA256 |
+|---|---|---:|---:|---|---|
+| **YOLO26x-seg** | `yolo26x-seg.onnx` | `704×704` | `19` | Letterbox (114), `/255` | `365ce5949946e2a75ddf0842e0932b02e66a664ea36dd252c7f15f310d327fc9` |
+| **YOLO11x-seg** | `yolo11x-seg.onnx` | `704×704` | `19` | Letterbox (114), `/255` | `48c14e234c859c97f59b8ecaf9acfb8294dea7823eb8ca109f51c28903440ca6` |
+| **RF-DETR-Seg-Large** | `rfdetr-seg-large.onnx` | `504×504` | `21` | Doğrudan ölçekleme + ImageNet norm | `46954b76746683a4fd1f613510f3296006eff71efcc89f78e751cff130ce224b` |
 
-## 2. Kendi O1 oturumunuz için kesin tek komut (tek kare demosu)
+## 2. O1 Randevusunda Tek Komutla Segmentasyon Karşılaştırması
 
-Aşağıdaki tek komut, çevrimdışı ve ekransız olarak yerel ONNX modelinin SHA256 özetini doğrular, `/opt/t3-edgeai-env` varsa yükler, ısınma + 3 sıcak ileri geçişle gerçek sınıf skorlarını, kaynak piksel `xyxy` kutularını, sayım JSON'unu ve işaretli görseli üretir:
+Hazır karşılaştırma kitini (`izge-o1-seg-benchmark.tar.gz`) kartta açıp klasöre geçin. Üç segmentasyon paketi, ortak lisanslı test kareleri ve eğitim grubu kalibrasyon görüntüleri arşivdedir. Tek komut:
 
 ```bash
-IZGE_MODEL_PATH="$HOME/izge-model/rfdetr-large.onnx" \
+sudo bash benchmark/karsilastir.sh
+```
+
+Komut sırasıyla `YOLO26x-seg`, `YOLO11x-seg` ve `RF-DETR-Seg-Large` için **CPU** ve **TIDL** kulvarlarını ayrı süreçlerde çalıştırır:
+- Isınma sonrasında her kare üçer kez ölçülür (çözülmüş RGB görüntüden maske çözümü ve sayıma kadar uçtan uca süre).
+- Her model/sağlayıcı kulvarı için yarı saydam renkli **segmentasyon maskesi + kontur + duruş vekili (`S`/`L`) + skor** çizilmiş gerçek kare görselleri `sonuclar/<oturum>/<kulvar>/annotated/` altına kaydedilir.
+- `TIDLExecutionProvider` kulvarı, ONNX Runtime profil kaydında fiili `TIDLExecutionProvider` çekirdek yürütmesi doğrulanmadıkça hız/doğruluk metriği yayımlamaz (`status="unavailable"` yazar).
+
+### MLflow 3.9 Eşitlemesi (Runs + Models + Traces + Maskeli Kareler)
+
+Kart çevrimdışıysa `sonuclar/<oturum>` klasörünü geliştirme bilgisayarına kopyaladıktan sonra çalıştırın (veya kartta ağ varsa `MLFLOW_TRACKING_URI` ile doğrudan verin):
+
+```bash
+MLFLOW_TRACKING_URI=http://127.0.0.1:5001 python3 benchmark/sync_mlflow.py sonuclar/<oturum>
+```
+
+- **Deney adı:** `Izge-Gemstone-O1-Benchmark`
+- **Registered Models:** `Izge-O1-YOLO26x-seg`, `Izge-O1-YOLO11x-seg`, `Izge-O1-RF-DETR-Seg-Large` (SHA256 etiketli `instance_segmenter` sürümleri).
+- **Traces:** Her kulvar için kök `CHAIN` izi ve her kare için tam segmentasyon örneklerini (`bbox_xyxy`, `score`, `mask_area_px`, `posture_proxy`, `mask_coverage_pct`, `latency_ms`) içeren `segment_frame` alt adımları kaydedilir ve okuma doğrulaması (`get_trace`) yapılır.
+
+## 3. Tek Kare Segmentasyon Demosu (`ilk-demo.sh`)
+
+```bash
+IZGE_MODEL_PATH="$HOME/izge-model/yolo26x-seg.onnx" \
   bash "$HOME/izge-o1/takimlar/izge/ilk-demo.sh" \
   "$HOME/izge-o1/takimlar/izge/test-seti/goruntuler/barncam-01-02_frame_43.jpg"
 ```
 
-Üretilen dosyalar (`$HOME/izge-o1-sonuc/`):
-- `kare.json`: `model.model_sha256`, `model.sha256_verified`, `model.providers_active`, `model.tidl_provider_available`, `model.tidl_artifacts_ready`, `model.tidl_subgraph_count`, `model.tidl_active`, `model.input_resolution` (`[704, 704]`), `model.score_threshold` (`0.3`), `model.load_ms`, `warmup_ms`, `timing_ms` (`inference_mean_ms`, `inference_p95_ms`, `total_ms`), `count`, `detections` (`class_id=0`, `class_name="cow"`, `score`, `bbox_xyxy`) ve `label_diagnostics`.
-- `kare.jpg`: kaynak çözünürlükte kutu, skor ve üst özet şeridi çizilmiş görsel.
-
-Özel bir ahır karesi deneyecekseniz hem girdiyi hem çıktı klasörünü (`IZGE_DEMO_OUT`) yerel ve özel bir dizinde tutun; çıktı görsellerini hiçbir harici hizmete yüklemeyin:
+`RF-DETR-Seg-Large` ile çalıştırmak için:
 
 ```bash
-IZGE_MODEL_PATH="$HOME/izge-model/rfdetr-large.onnx" \
-IZGE_DEMO_OUT="$HOME/izge-ozel-sonuc" \
-  bash "$HOME/izge-o1/takimlar/izge/ilk-demo.sh" "$HOME/izge-ozel-kare/kare.jpg"
+IZGE_MODEL_PATH="$HOME/izge-model/rfdetr-seg-large.onnx" \
+IZGE_CLASS_INDEX=21 \
+IZGE_INPUT_SIZE=504 \
+IZGE_EXPECTED_SHA256="46954b76746683a4fd1f613510f3296006eff71efcc89f78e751cff130ce224b" \
+  bash "$HOME/izge-o1/takimlar/izge/ilk-demo.sh" \
+  "$HOME/izge-o1/takimlar/izge/test-seti/goruntuler/barncam-01-02_frame_43.jpg"
 ```
 
-`ilk-demo.sh` göreceli yolları da mevcut çalışma dizininden güvenle çözer.
-
-## 3. Resmî jüri provası (`olcum/calistir.py`)
-
-`olcum/calistir.py` takım klasörünü geçici çalışma kopyasına kopyaladığı için `IZGE_MODEL_PATH` mutlaka **mutlak yol** olmalıdır. O1'de varsayılan ağ izolasyonu (`unshare --net`) ile çalıştırın:
+## 4. Resmî Jüri Provası (`olcum/calistir.py`)
 
 ```bash
 cd "$HOME/izge-o1"
-sudo env IZGE_MODEL_PATH="$HOME/izge-model/rfdetr-large.onnx" IZGE_PROVIDER=cpu \
+sudo env IZGE_MODEL_PATH="$HOME/izge-model/yolo26x-seg.onnx" IZGE_PROVIDER=cpu \
   python3 olcum/calistir.py --takim izge
 ```
 
-Beklenen doğrulama ölçütleri:
-- Süreç çıkış kodu `0`
-- `sonuclar/<tarih-saat>/izge/durum.json` içinde `"durum": "basarili"`
-- `sonuclar/<tarih-saat>/izge/cikti/sonuc.json` içinde `"metrik_adi": "count_mae"`, `"metrik_degeri": 1.5`, `"ornek_sayisi": 2`
-- `sonuclar/<tarih-saat>/izge/cikti/rapor.json` içinde kare başına gerçek etiket (`14` ve `5`), tahmin (`17` ve `5`), gerçek sınıf skorları ve kaynak `xyxy` kutuları.
-
-Not: Referans ortamda `requirements.txt` yorumlardan oluşur; sistemde `numpy`, `t3-onnxruntime` ve `cv2`/`PIL` paketlerinin hazır olduğu varsayılır (`kurulum.sh` bunları `kurulum.log` içine yazar).
-
-## 4. TIDL derleme denemesi ve SDK uyumlu alternatif ölçümü (O1 / Edge AI 11.0)
-
-`TIDLExecutionProvider` sağlayıcısının listede görünmesi katmanların hızlandırıcıda çalıştığını kanıtlamaz. Fiili TIDL kanıtı için derlenmiş `*_net.bin` alt grafları, O1 üzerinde yürütme ve aynı karede CPU paritesi gerekir:
+## 5. TIDL Derleme Komutu (`training/compile_tidl.py`)
 
 ```bash
 source /opt/t3-edgeai-env
 sudo -E python3 "$HOME/izge-o1/takimlar/izge/training/compile_tidl.py" \
-  --model "$HOME/izge-model/rfdetr-large.onnx" \
-  --calibration-dir "$HOME/izge-o1/takimlar/izge/test-seti/goruntuler" \
-  --artifacts-dir "$HOME/izge-tidl-artifacts" \
-  --report-json "$HOME/izge-o1-sonuc/tidl_compile_report.json"
+  --model "$HOME/izge-model/yolo26x-seg.onnx" \
+  --preprocess yolo \
+  --input-size 704 \
+  --calibration-dir "$HOME/izge-o1-benchmark/calibration" \
+  --artifacts-dir "$HOME/izge-tidl-yolo26x-seg" \
+  --report-json "$HOME/izge-o1-sonuc/tidl_yolo26x_seg_report.json"
 ```
-
-RF-DETR Large grafındaki `GridSample` (4), `LayerNormalization` (52), `Erf` (12), `Sin`/`Cos` (8), `GatherElements` (2), `TopK` (1) ve `Where` (8) operatörlerinden biri TIDL 11.0'da tıkanırsa, somut hata `tidl_compile_report.json` içine yazılır. Bu durumda CPU'da bırakılacak operatörlerle `--deny-list GridSample,GatherElements,TopK,Where` denenebilir; yine de verimli alt graf oluşmazsa SDK uyumlu CNN alternatifi (ör. TI Edge AI 11.0 örneklerindeki YOLOX-nano/s) ana RF-DETR metrikleriyle karıştırılmadan ayrı ölçülür:
-
-```bash
-sudo -E python3 "$HOME/izge-o1/takimlar/izge/training/benchmark_sdk_fallback.py" \
-  --model /opt/edgeai-test-data/models/yolox_s_lite.onnx \
-  --label yolox_s_lite_sdk \
-  --provider tidl \
-  --tidl-artifacts /opt/edgeai-test-data/models/yolox_s_lite_tidl \
-  --image "$HOME/izge-o1/takimlar/izge/test-seti/goruntuler/barncam-01-02_frame_43.jpg" \
-  --output-json "$HOME/izge-o1-sonuc/sdk_fallback_tidl.json"
-```
-
-## 5. Kalan engeller ve açık konular
-
-1. **Fiziksel O1 üzerinde çalışma ve hız ölçümü yapılmadı:** Şimdiye kadar yalnızca Mac CPU ve ARM64 Linux (Docker) üzerinde doğrulandı; gerçek O1 CPU gecikmesi ve bellek kullanımı kart oturumunda ölçülecektir.
-2. **TIDL derleme ve hızlandırıcı kanıtı eksik:** Geliştirme makinesinde `TIDLCompilationProvider` yoktur (`env_unavailable`); RF-DETR Large'ın AM67A Edge AI 11.0 TIDL'de kaç alt graf oluşturduğu ve olası operatör engeli O1/x86 TI SDK ortamında sınanmalıdır.
-3. **Kamuya açık ağırlık dağıtımı (`model/indir.txt`):** Özel ağırlık kopyası açık klasöre konulmamıştır; nihai jüri tesliminden önce izinli HuggingFace veya Kaggle bağlantısı + SHA256 `model/indir.txt`'ye eklenmelidir.
-4. **Geniş etiketli test seti ve canlı demo videosu:** `test-seti/` şu an ilk çalıştırma için 2 lisanslı Zenodo karesi içerir; teslim öncesi genişletilmiş etiketli test seti, takım GitHub hesapları ve kendi O1 + kamerayla çekilmiş 30–90 sn canlı video eklenecektir.

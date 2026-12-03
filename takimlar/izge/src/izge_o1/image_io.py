@@ -162,33 +162,72 @@ def _draw_rect_numpy(
     canvas[y1 : y2 + 1, max(0, x2 - t + 1) : x2 + 1] = color
 
 
+_INSTANCE_PALETTE_RGB = (
+    (16, 224, 136),
+    (56, 189, 248),
+    (251, 191, 36),
+    (244, 114, 182),
+    (167, 139, 250),
+    (251, 113, 133),
+    (52, 211, 153),
+    (96, 165, 250),
+)
+
+
+def _blend_instance_masks_rgb(rgb: np.ndarray, detections: list[dict[str, Any]], alpha: float = 0.42) -> np.ndarray:
+    """Blend semi-transparent per-instance segmentation masks and crisp 2px contours onto RGB canvas."""
+    blended = rgb.astype(np.float32).copy()
+    h, w = rgb.shape[:2]
+    for idx, det in enumerate(detections):
+        mask = det.get("mask")
+        if mask is None or not isinstance(mask, np.ndarray) or mask.shape[:2] != (h, w):
+            continue
+        if not np.any(mask):
+            continue
+        color = np.asarray(_INSTANCE_PALETTE_RGB[idx % len(_INSTANCE_PALETTE_RGB)], dtype=np.float32)
+        blended[mask] = blended[mask] * (1.0 - alpha) + color * alpha
+        # Pure-NumPy 2px morphological boundary contour (zero external dependency)
+        eroded = mask.copy()
+        eroded[1:, :] &= mask[:-1, :]
+        eroded[:-1, :] &= mask[1:, :]
+        eroded[:, 1:] &= mask[:, :-1]
+        eroded[:, :-1] &= mask[:, 1:]
+        contour = mask & (~eroded)
+        blended[contour] = np.minimum(255.0, color * 1.15)
+    return np.clip(np.rint(blended), 0.0, 255.0).astype(np.uint8)
+
+
 def render_annotated_image(
     rgb: np.ndarray,
     detections: list[dict[str, Any]],
     output_path: Path,
     banner_text: str | None = None,
 ) -> Path:
-    """Tespit kutularını ve özet bandını ekransız biçimde görsele çizip kaydeder."""
+    """Segmentasyon maskelerini, tespit kutularını ve özet bandını ekransız biçimde görsele çizip kaydeder."""
     out_path = Path(output_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
+    canvas_rgb = _blend_instance_masks_rgb(rgb, detections)
     box_rgb = (0, 210, 120)
     text_bg_rgb = (18, 24, 30)
     text_fg_rgb = (255, 255, 255)
 
     if cv2 is not None:
-        bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
+        bgr = cv2.cvtColor(canvas_rgb, cv2.COLOR_RGB2BGR)
         h, w = bgr.shape[:2]
-        thickness = max(2, int(round(min(h, w) / 360.0)))
-        font_scale = max(0.45, min(0.85, min(h, w) / 900.0))
-        box_bgr = (box_rgb[2], box_rgb[1], box_rgb[0])
+        thickness = max(2, int(round(min(h, w) / 380.0)))
+        font_scale = max(0.42, min(0.80, min(h, w) / 920.0))
         bg_bgr = (text_bg_rgb[2], text_bg_rgb[1], text_bg_rgb[0])
         fg_bgr = (text_fg_rgb[2], text_fg_rgb[1], text_fg_rgb[0])
 
-        for det in detections:
+        for idx, det in enumerate(detections):
+            c_rgb = _INSTANCE_PALETTE_RGB[idx % len(_INSTANCE_PALETTE_RGB)]
+            box_bgr = (c_rgb[2], c_rgb[1], c_rgb[0])
             x1, y1, x2, y2 = [int(round(v)) for v in det["bbox_xyxy"]]
-            cv2.rectangle(bgr, (x1, y1), (x2, y2), box_bgr, thickness)
-            label = f"{det['class_name']} {det['score']:.2f}"
+            cv2.rectangle(bgr, (x1, y1), (x2, y2), box_bgr, max(1, thickness - 1))
+            posture = det.get("posture_proxy")
+            p_tag = f"/{posture[:1].upper()}" if posture in ("standing", "lying") else ""
+            label = f"#{idx + 1} {det['score']:.2f}{p_tag}"
             (tw, th), baseline = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 1)
             ly = max(th + 6, y1)
             cv2.rectangle(bgr, (x1, ly - th - 6), (min(w - 1, x1 + tw + 6), ly + baseline), bg_bgr, -1)
@@ -223,15 +262,18 @@ def render_annotated_image(
         return out_path
 
     if Image is not None and ImageDraw is not None:
-        pil_img = Image.fromarray(rgb.copy(), mode="RGB")
+        pil_img = Image.fromarray(canvas_rgb, mode="RGB")
         draw = ImageDraw.Draw(pil_img)
         w, h = pil_img.size
-        thickness = max(2, int(round(min(h, w) / 360.0)))
+        thickness = max(2, int(round(min(h, w) / 380.0)))
 
-        for det in detections:
+        for idx, det in enumerate(detections):
+            c_rgb = _INSTANCE_PALETTE_RGB[idx % len(_INSTANCE_PALETTE_RGB)]
             x1, y1, x2, y2 = [int(round(v)) for v in det["bbox_xyxy"]]
-            draw.rectangle([x1, y1, x2, y2], outline=box_rgb, width=thickness)
-            label = f"{det['class_name']} {det['score']:.2f}"
+            draw.rectangle([x1, y1, x2, y2], outline=c_rgb, width=max(1, thickness - 1))
+            posture = det.get("posture_proxy")
+            p_tag = f"/{posture[:1].upper()}" if posture in ("standing", "lying") else ""
+            label = f"#{idx + 1} {det['score']:.2f}{p_tag}"
             tx = max(0, x1)
             ty = max(0, y1 - 14)
             draw.rectangle([tx, ty, min(w - 1, tx + len(label) * 7 + 6), min(h - 1, ty + 14)], fill=text_bg_rgb)
@@ -245,7 +287,7 @@ def render_annotated_image(
         return out_path
 
     # Saf NumPy yedeği (P6 PPM olarak kaydeder)
-    canvas = rgb.copy()
+    canvas = canvas_rgb.copy()
     for det in detections:
         x1, y1, x2, y2 = [int(round(v)) for v in det["bbox_xyxy"]]
         _draw_rect_numpy(canvas, x1, y1, x2, y2, box_rgb, thickness=2)

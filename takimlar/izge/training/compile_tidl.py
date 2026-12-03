@@ -75,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Virgülle ayrılmış CPU'da bırakılacak ONNX operatör listesi (ör. GridSample,LayerNormalization)",
     )
     parser.add_argument("--debug-level", type=int, default=1, help="TIDL derleme günlük düzeyi (0-3)")
+    parser.add_argument("--preprocess", choices=("rfdetr", "yolo"), default="rfdetr")
     args = parser.parse_args(argv)
 
     if not args.model.is_file():
@@ -157,7 +158,11 @@ def main(argv: list[str] | None = None) -> int:
         if calib_files:
             for img_path in calib_files:
                 rgb = load_image_rgb(img_path)
-                tensor = preprocess_rfdetr(rgb, input_width=in_w, input_height=in_h)
+                if args.preprocess == "yolo":
+                    from izge_o1.seg_runtime import _letterbox_rgb
+                    tensor, *_ = _letterbox_rgb(rgb, in_w, in_h)
+                else:
+                    tensor = preprocess_rfdetr(rgb, input_width=in_w, input_height=in_h)
                 session.run(out_names, {inp.name: tensor})
         else:
             dummy = np.zeros((1, 3, in_h, in_w), dtype=np.float32)

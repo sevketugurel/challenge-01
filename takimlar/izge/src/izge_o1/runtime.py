@@ -370,8 +370,10 @@ class RFDETRDetector:
         score_threshold: float = 0.3,
         max_detections: int = 300,
         bench_runs: int = 1,
+        include_masks: bool = False,
     ) -> tuple[np.ndarray, dict[str, Any]]:
         """Diskteki bir görüntü dosyası üzerinde çıkarım yapar ve (rgb, sonuç) döndürür."""
+        _ = include_masks
         rgb = load_image_rgb(image_path)
         result = self.predict_rgb(
             rgb=rgb,
