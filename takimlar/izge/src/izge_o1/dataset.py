@@ -19,7 +19,6 @@ import csv
 import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 from .image_io import SUPPORTED_IMAGE_EXTENSIONS
 
