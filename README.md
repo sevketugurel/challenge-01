@@ -55,18 +55,7 @@ Metriği takım seçer ve README'de gerekçesini açıklar (şartname md. 5). `s
 
 ### Takvim
 
-Tüm saatler Türkiye saatine (TSİ) göredir.
-
-| Aşama | Tarih |
-|---|---|
-| Başvuruların açılması | 18 Kasım 2026 |
-| Çevrim içi tanıtım oturumu | 21 Kasım 2026, 20.00 |
-| Çevrim içi soru-cevap oturumu | 2 Aralık 2026, 20.00 |
-| Son başvuru ve teslim | 20 Aralık 2026, 23.59 |
-| Jüri Heyeti değerlendirmeleri | 21–26 Aralık 2026 |
-| Finalistlerin açıklanması | 27 Aralık 2026 |
-| Final projesinin teslimi | 21 Ocak 2027, 23.59 |
-| Final Günü | 23 Ocak 2027 |
+Aşama tarihleri için [şartnameye](https://mth.tc/T3GS-EdgeAI) bakın.
 
 ## Katılım
 
