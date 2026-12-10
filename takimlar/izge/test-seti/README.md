@@ -1,1 +1,6 @@
-Nilmini Pusweli (HAMK), [CowAnalysis_Dataset](https://doi.org/10.5281/zenodo.20426189), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Özgün görüntüler değişmeden alınmıştır. Sayımlar özgün duruş kutularından türetilmiştir. İzge RF-DETR eğitim kodunun kayıt grubu bazlı test bölmesindeki iki grubun her birinden dosya adına göre ortadaki kare seçildi. Bu iki örnek ilk çalıştırma içindir.
+# test-seti/
+
+Jüri Heyeti'nin modeli test etmesi için gereken test verisini bu klasöre koyun (şartname md. 5). Görev türünüze uyan biçim için [Test Seti Biçimleri](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/test-set-formats) sayfasına bakın; bu klasör, oradaki `test-seti/` kök klasörüne karşılık gelir.
+
+- Eğitimde kullandığınız veriyi buraya koymayın. Demo videosunda, test verisinin modelin başarımında avantaj yaratmadığı gösterilmelidir (şartname md. 5).
+- Test verisi kişisel veri ya da kişiyi tanımlayabilecek bilgi içermemelidir (şartname md. 8).

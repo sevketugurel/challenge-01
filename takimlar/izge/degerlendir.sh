@@ -1,59 +1,27 @@
 #!/usr/bin/env bash
-# İzge — T3 Gemstone Challenge Edge AI değerlendirme betiği.
-# olcum/calistir.py bu betiği internet bağlantısı olmadan, TAKIM_DIZINI içinde çalıştırır.
-# Aynı tek girişli çıkarım motorunu (src/izge_demo.py evaluate) kullanır ve
-# gerçek etiketli TEST_SETI üzerinde sayım MAE hesaplayıp $CIKTI_DIZINI/sonuc.json yazar.
+# Değerlendirme betiği. olcum/calistir.py bu dosyayı takım klasöründe çalıştırır
+# (ayrıntılar: olcum/README.md). Betik internet bağlantısı olmadan çalışır; gereken her şey
+# kurulum aşamasında (requirements.txt, apt.txt, model/indir.txt, kurulum.sh) hazırlanmış olmalıdır.
+#
+# Tanımlı ortam değişkenleri:
+#   TAKIM_DIZINI   takım klasörünün çalışma kopyası (betik bu klasörde başlar)
+#   TEST_SETI      test-seti/ klasörünün yolu
+#   CIKTI_DIZINI   sonuçların yazılacağı klasör
+#
+# Betik, modeli TEST_SETI'ndeki veriyle çalıştırıp CIKTI_DIZINI/sonuc.json dosyasını yazmalıdır:
+#   {
+#     "metrik_adi": "mAP@0.5",                 zorunlu
+#     "metrik_degeri": 0.71,                   zorunlu, sayı
+#     "fps": 24.3,                             isteğe bağlı
+#     "gecikme_ort_ms": 41.2,                  isteğe bağlı
+#     "gecikme_p95_ms": 55.0,                  isteğe bağlı
+#     "ornek_sayisi": 500,                     isteğe bağlı
+#     "ek_metrikler": {"precision": 0.80}      isteğe bağlı
+#   }
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TAKIM_DIZINI="${TAKIM_DIZINI:-$SCRIPT_DIR}"
-TEST_SETI="${TEST_SETI:-$TAKIM_DIZINI/test-seti}"
-CIKTI_DIZINI="${CIKTI_DIZINI:-$TAKIM_DIZINI/.local-cikti}"
-PYTHON_BIN="${PYTHON_BIN:-python3}"
+# Örnek:
+# python3 src/degerlendir.py --test-seti "$TEST_SETI" --sonuc "$CIKTI_DIZINI/sonuc.json"
 
-mkdir -p "$CIKTI_DIZINI"
-
-MODEL_PATH="${IZGE_MODEL_PATH:-$TAKIM_DIZINI/model/yolo26x-seg.onnx}"
-
-PROVIDER="${IZGE_PROVIDER:-auto}"
-THRESHOLD="${IZGE_THRESHOLD:-0.3}"
-INPUT_SIZE="${IZGE_INPUT_SIZE:-704}"
-WARMUP="${IZGE_WARMUP:-1}"
-THREADS="${IZGE_THREADS:-3}"
-
-CMD=(
-    "$PYTHON_BIN"
-    "$TAKIM_DIZINI/src/izge_demo.py"
-    evaluate
-    --model "$MODEL_PATH"
-    --test-set "$TEST_SETI"
-    --output-dir "$CIKTI_DIZINI"
-    --provider "$PROVIDER"
-    --threshold "$THRESHOLD"
-    --input-size "$INPUT_SIZE"
-    --warmup "$WARMUP"
-    --threads "$THREADS"
-)
-
-TIDL_DIR="${IZGE_TIDL_ARTIFACTS:-$TAKIM_DIZINI/model/tidl_artifacts}"
-if [ -d "$TIDL_DIR" ]; then
-    CMD+=(--tidl-artifacts "$TIDL_DIR")
-fi
-
-EXPECTED_SHA256="${IZGE_EXPECTED_SHA256-365ce5949946e2a75ddf0842e0932b02e66a664ea36dd252c7f15f310d327fc9}"
-CLASS_INDEX="${IZGE_CLASS_INDEX:-19}"
-
-if [ -n "$EXPECTED_SHA256" ]; then
-    CMD+=(--expected-sha256 "$EXPECTED_SHA256")
-fi
-CMD+=(--class-index "$CLASS_INDEX")
-
-if [ -n "${IZGE_GT_CLASS_ID:-}" ]; then
-    CMD+=(--gt-class-id "$IZGE_GT_CLASS_ID")
-fi
-
-if [ "${IZGE_SAVE_ANNOTATED:-0}" = "1" ]; then
-    CMD+=(--save-annotated)
-fi
-
-exec "${CMD[@]}"
+echo "degerlendir.sh henüz doldurulmadı" >&2
+exit 1

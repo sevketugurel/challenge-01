@@ -1,7 +1,5 @@
-# Dönüşüm ve tek kare doğrulaması
+# training/
 
-İzge eğitim kilidi RF-DETR 1.11.2 kullanır. Bu bilgisayarda CPU üzerinde sabit girişli ONNX dışa aktarın. Torch, torchvision, RF-DETR ve ONNX dışa aktarım bağımlılıkları geliştirme ortamında bulunmalıdır.
+Modeli eğitmek, ince ayar yapmak ve hızlandırıcı için derlemek (ONNX, TFLite vb. biçimlere dönüştürme dahil) için kullandığınız betikleri bu klasöre koyun. Eğitim kartta yapılmak zorunda değildir; betiklerin hangi ortamda çalıştığını ana README'nin "Model" başlığında belirtin.
 
-    python export_and_parity.py --checkpoint /path/checkpoint_best_total.pth --image /path/kare.png --output /tmp/izge-export
-
-Betik kaynak checkpoint özetini doğrular ve gerçek bir pozitif karede PyTorch ve ONNX sayımını, kutuları ve skorları karşılaştırır. Kartta eğitim ortamı kurulmaz. TIDL derleme ve alternatif model denemeleri henüz fiziksel kartta doğrulanmamıştır.
+Eğitim verisini bu klasöre koymayın. Veri setini paylaşmak zorunlu değildir; ancak niteliğini (kaynağı, boyutu, içeriği, etiketleme biçimi) ana README'nin "Model" başlığında belirtin.

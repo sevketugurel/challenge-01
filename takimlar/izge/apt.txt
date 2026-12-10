@@ -1,2 +1,4 @@
-# T3 Gemstone OS Minimal v2026.1 + t3-gem-o1-edgeai 11.0 referans ortamında
-# ek apt paketi gerekmez.
+# Varsa sistem paketleri: her satırda bir paket, sürümüyle (paket=sürüm). # ile başlayan satırlar yok sayılır.
+# Sürümü kartta `apt-cache policy paket` komutuyla görebilirsiniz. Gerekmiyorsa dosyayı boş bırakın.
+# Örnek:
+# zbar-tools=0.23.92-4build2
