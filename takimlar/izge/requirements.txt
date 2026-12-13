@@ -1,0 +1,3 @@
+# O1 sistem ortamında NumPy 1.26.4, OpenCV 4.5.4 ve TI ONNX Runtime 1.15.0 doğrulandı.
+# Resmî betik sistem paketlerini görür. Kartta ek pip kurulumu gerekmez.
+# Yerel deney sürümleri training/requirements-host.txt içindedir.

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>İzge · Komşu hayvanların konumu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f1f22;color:#edf6f5;font:16px/1.43 system-ui}
+main{max-width:1170px;margin:auto;padding:16px 24px 36px}h1{font-size:24px;margin:12px 0 6px}p{margin:6px 0 14px;color:#c0d0cd}
+.line,nav,header{display:flex;flex-wrap:wrap;gap:9px;align-items:center}header{justify-content:space-between}small{color:#a8bcb9}
+button,select{font:inherit;font-size:15px;border-radius:6px;background:#193438;border:1px solid #476562;padding:9px 13px;color:inherit;max-width:100%}
+button{cursor:pointer}button:hover,button:focus-visible,select:focus-visible{border-color:#ffdf92}button[aria-pressed=true],#save{background:#a6dfcd;color:#102327}
+nav{margin-bottom:12px}#choice{flex:1;min-width:140px}#pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
+figure{margin:0;min-width:0}figcaption{padding:6px 0;color:#c1d5d0}canvas,video{display:block;width:100%;max-height:56vh;object-fit:contain;background:#091719;border-radius:6px}
+[hidden]{display:none!important}.key{font-weight:600;color:#8bf6d9}#guide{font-size:14px}label{display:flex;gap:6px;align-items:center;max-width:100%}input{accent-color:#a6dfcd}
+#answer{flex:1}#note{min-height:22px;margin:5px 0;font-size:14px}#what{font-size:15px}
+@media(max-width:620px){main{padding:10px 12px}h1{font-size:20px}#pair{grid-template-columns:1fr}canvas,video{max-height:46vh}nav{gap:5px}#choice{width:100%;flex-basis:100%;order:-1}button,select{font-size:14px;padding:8px}.line label{display:grid}}
+</style>
+<main>
+<header><h1>Komşu hayvanların konumu</h1><small>Yerel inceleme · Bağlantı yok</small></header>
+<div class="line"><button id="L">Sol · Altında kalma</button><button id="R">Sağ · Alan daralması</button><label><input type="checkbox" id="layer" checked> Karelerdeki tahminler</label></div>
+<p id="what"></p>
+<nav><button id="prev" aria-label="Önceki">←</button><select id="choice" aria-label="Örnek"></select><button id="next" aria-label="Sonraki">→</button></nav>
+<div id="pair">
+<figure><figcaption>İşaretlediğiniz örnek</figcaption><canvas id="ref" aria-label="Örnek görüntü"></canvas></figure>
+<figure><figcaption id="caption"></figcaption><canvas id="hit" aria-label="İnceleme önerisi"></canvas><video id="clip" controls playsinline muted hidden></video></figure>
+</div>
+<p id="guide"><span class="key">Yeşil kutu</span> odaktaki hayvanı, <b style="color:#ffd483">sarı</b> komşuları gösterir. Noktalar tahmini ayak veya burun konumudur. Görüntüde örtüşme, gerçek temas veya baskıyı kanıtlamaz. Kliplerde işaretler yalnız ölçüm anlarında görünür.</p>
+<div class="line"><select id="answer" aria-label="Saha gözlemi"><option value="">İncelenmedi</option><option>Tarif ettiğim durum görünüyor</option><option>Olağan komşuluk</option><option>Farklı bir durum</option><option>Hayvanlar seçilemiyor</option><option>Belirsiz</option></select><button id="save">Notları kaydet</button></div>
+<p id="note" aria-live="polite"></p>
+<small>Seçimler açık sayfada tutulur. Kapatmadan önce notları kaydedin. Dosya gözlemci notu içerir. Klinik sonuç veya doğrulanmış olay etiketi içermez.</small>
+</main>
+<script>
+const data=__BULGULAR__, el=k=>document.getElementById(k), notes={};
+let side='L',group=[],index=0;
+function draw(name,row){
+ const img=new Image(), c=el(name);
+ c.dataset.file=row.path;
+ img.onload=()=>{
+  if(c.dataset.file!==row.path)return;
+  c.width=img.naturalWidth;c.height=img.naturalHeight;
+  const ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.drawImage(img,0,0);
+  if(!el('layer').checked)return;
+  row.boxes.forEach(([x,y,u,v],n)=>{
+   ctx.lineWidth=4;ctx.strokeStyle=n===1?'#8bf6d9':'#ffd483';ctx.strokeRect(x*w,y*h,(u-x)*w,(v-y)*h);
+  });
+  for(const [x,y] of row.marks){
+   ctx.beginPath();ctx.arc(x*w,y*h,9,0,Math.PI*2);ctx.fillStyle='#ff804c';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
+  }
+  c.dataset.ready=row.path;
+ };
+ img.src=row.path;
+}
+function show(i){
+ index=(i+group.length)%group.length;
+ const e=group[index],v=el('clip'),video=e.style==='clip';el('choice').selectedIndex=index;
+ draw('ref',data.reference[side]);v.pause();v.hidden=!video;el('hit').hidden=video;
+ if(video){v.src=e.path;el('caption').textContent=e.id+' · '+e.start.toFixed(1)+'–'+e.end.toFixed(1)+' sn · Üretim '+e.emitted.toFixed(1)+' sn'}
+ else{draw('hit',e);el('caption').textContent=e.id+' · '+(e.style.startsWith('benzer')?'Ek renkli seçki':e.style==='mono'?'Tek renkli':'Renkli')+' · Bağımsız arşiv karesi'}
+ el('answer').value=notes[e.id]||'';
+ el('note').textContent=Object.keys(notes).length+' gözlem kaydedilmeyi bekliyor.';
+}
+function choose(k){
+ side=k;group=data.items.filter(e=>e.side===side);
+ ['L','R'].forEach(id=>el(id).setAttribute('aria-pressed',String(k===id)));
+ el('what').textContent=k==='L'?'Ayakta görünen hayvanın ayağı ile alttaki komşunun gövdesi aynı alanda mı?':'İki yandaki hayvanın arasında üçüncü bir hayvan seçiliyor mu? Yatmak için yeterli alanı var mı?';
+ el('choice').replaceChildren(...group.map(e=>new Option(e.id+' · '+(e.style==='clip'?'Süreli aday':e.state==='review'?'Benzer yerleşim önerisi':e.state==='no_overlap'?'Örtüşme görülmedi':'Görüntü yetersiz'),e.id)));
+ show(0);
+}
+el('choice').onchange=e=>show(e.target.selectedIndex);el('L').onclick=()=>choose('L');el('R').onclick=()=>choose('R');
+el('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1);
+el('layer').onchange=()=>{draw('ref',data.reference[side]);if(!el('hit').hidden)draw('hit',group[index])};
+el('answer').onchange=e=>{const id=group[index].id;if(e.target.value)notes[id]=e.target.value;else delete notes[id]; el('note').textContent=Object.keys(notes).length+' gözlem kaydedilmeyi bekliyor.'};
+el('save').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,origin:'human_review_unverified',notes},null,2)],{type:'application/json'}));
+ a.download='izge-komsuluk-notu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+choose(data.items.some(e=>e.side==='L')?'L':'R');
+</script>
+</html>

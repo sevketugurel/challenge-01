@@ -1,0 +1,1 @@
+{"seed":17,"epochs":8,"batch":64,"lr":0.002,"weight_decay":0.0005,"size":80,"version":1}

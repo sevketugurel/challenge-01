@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>İzge · Yerel klip incelemesi</title>
+<style>
+*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:20px 24px 40px;background:#112123;color:#eef3ed;font:16px/1.45 system-ui}header,nav,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:23px;margin:5px 0}small,p{color:#c1d2ce}video{display:block;width:100%;max-height:53vh;margin-top:14px;background:#000}button,select{font:inherit;color:inherit;background:#1b393c;border:1px solid #64807f;font-size:15px;padding:9px 10px;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover,button:focus-visible{border-color:#ffc777}#export{background:#a6dfcd;color:#112123}p{margin:10px 0}strong{color:#ffce81}label{display:grid;gap:4px;font-size:14px}details{margin-top:18px;padding:14px;border:1px solid #456568}summary{cursor:pointer}#sheet{display:block;width:100%;margin-top:10px}#choice{flex:1}a{color:#a6dfcd}#trace{width:100%}
+</style>
+<header><h1>İzge · Klip incelemesi</h1><small>Yalnızca bu bilgisayarda · Ağ erişimi kapalı</small></header>
+<p>İşaretli bölgede hayvanın gövdesi ve gerçek durak sınırı seçilebiliyor mu? Belirsizse o seçeneği kullanın. Bu görüntüler acil olay kanıtı değildir.</p>
+<nav><button id="prev">←</button><select id="choice" aria-label="Klip"></select><button id="next">→</button></nav>
+<button type="button" id="zoom" hidden>Yakın planı aç</button>
+<video id="movie" controls muted playsinline preload="metadata"></video>
+<p id="status"></p><img id="trace" alt="Başlangıç, orta ve son kare">
+<div class="line">
+<label>Gövde ve bölge<select id="visible"><option value="">İncelenmedi</option><option>Gövde görünür</option><option>Kısmen örtülü</option><option>Hayvan yok</option><option>Belirsiz</option></select></label>
+<label>Fiziksel durak sınırı<select id="stall"><option value="">İncelenmedi</option><option>Seçiliyor</option><option>Seçilemiyor</option><option>Durak yok</option></select></label>
+<label>Gözlem<select id="behavior"><option value="">İncelenmedi</option><option>Olağan hareket</option><option>Yatma</option><option>Ayakta</option><option>Yer değiştirme</option><option>Komşu alana geçiş</option><option>Tekrarlı hareket</option><option>Örtülme veya kamera hatası</option><option>Uzman incelemesi gerekli</option><option>Belirsiz</option></select></label>
+<button id="export">Notları kaydet</button>
+</div>
+<p><small id="hint"></small> Notlar yalnız açık sayfada tutulur. Kapatmadan önce JSON dosyasını kaydedin. Tüm etiketler gözlemci notudur.</p>
+<details id="album"><summary>Kamera ve poz örnekleri</summary>
+<p>R1 sayfalarında düşük, orta ve yüksek hareket yan yana. A sayfalarında iki modelin ortak kutuları var. Poz çizgileri boyun ve kuyruk kökü tahminini birleştiriyor. Bölge çizgisi fiziksel durak sınırı değildir.</p>
+<select id="sheetpicker" aria-label="Kamera"></select><a id="full" target="_blank" rel="noopener"> Tam boyut</a>
+<img id="sheet" alt="Özel örnekler">
+</details>
+<script>
+const events=__EVENTS__, album=__ALBUM__, notes={};
+const el=id=>document.getElementById(id), fields=['visible','stall','behavior'];
+let enlarged=false;
+function videoSource(e, useZoom, keepPosition=false){
+ const v=el('movie'), t=keepPosition?v.currentTime:0, resume=keepPosition&&!v.paused;
+ enlarged=useZoom && e.zoom;
+ el('zoom').hidden=!e.zoom;
+ el('zoom').textContent=enlarged?'Tam kareye dön':'Yakın planı aç · 960 × 640';
+ v.pause();
+ v.onloadedmetadata=()=>{
+  if(t>0) v.currentTime=Math.min(t,v.duration);
+  if(resume) v.play().catch(()=>{});
+ };
+ v.src=(enlarged?'yakin/':'media/')+e.id+'.mp4';
+}
+el('zoom').onclick=()=>videoSource(events[el('choice').selectedIndex],!enlarged,true);
+function show(i){
+ i=(i+events.length)%events.length;
+ const e=events[i],key=e.id,base='media/'+key;
+ el('choice').selectedIndex=i;
+ videoSource(e,false);
+ el('trace').src=base+'.jpg';
+ el('status').textContent=e.camera+' / '+e.record+' / '+e.zone+' · '+e.start.toFixed(1)+'–'+e.end.toFixed(1)+' sn · '+(e.rank?'Başlangıç tahmini '+e.onset.toFixed(1)+' sn, üretim '+e.emitted.toFixed(1)+' sn':'Etiketsiz karşılaştırma');
+ el('status').textContent+=' · '+(e.support_emit?'Kutu desteği var':'Kutu desteği zayıf')+' ('+Math.round(100*e.support_coverage)+'%)';
+ fields.forEach(f=>el(f).value=notes[key]?.[f]||'');
+}
+events.forEach(e=>el('choice').add(new Option(e.id+' · '+(e.support_emit?'':'[Kontrol] ')+e.reason,e.id)));
+el('choice').onchange=()=>show(el('choice').selectedIndex);
+el('prev').onclick=()=>show(el('choice').selectedIndex-1);
+el('next').onclick=()=>show(el('choice').selectedIndex+1);
+fields.forEach(f=>el(f).onchange=()=>{
+ const id=el('choice').value;
+ notes[id]=Object.fromEntries(fields.map(k=>[k,el(k).value]));
+ el('hint').textContent=Object.keys(notes).length+' klipte not var.';
+});
+el('export').onclick=()=>{
+ const blob=new Blob([JSON.stringify({version:1,origin:'human_review_unverified',notes},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.download='izge-yerel-notlar.json';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+album.forEach(k=>el('sheetpicker').add(new Option(k,k)));
+el('sheetpicker').onchange=()=>{el('sheet').src=el('full').href='media/'+el('sheetpicker').value+'.jpg'};
+el('album').ontoggle=()=>{if(el('album').open)el('sheetpicker').onchange()};
+show(0);
+</script>
+</html>

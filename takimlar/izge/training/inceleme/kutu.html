@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İzge · Kutu düzeltme</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10191c;color:#edf0ea;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1700px;margin:auto;padding:14px 2vw}header,nav,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:19px;letter-spacing:.02em;margin:0}small,p{color:#becdcc;margin:7px 0}progress{width:100%;height:8px;accent-color:#64e8be}button,select{border:1px solid #486262;background:#213639;color:inherit;padding:8px 11px;font:inherit;border-radius:6px;cursor:pointer}button:hover,select:hover{background:#315052}button:disabled{opacity:.46;cursor:default}button[aria-pressed=true],#ok{background:#72e6bf;color:#0b2321;border-color:transparent}#ok:disabled{background:#355049;color:white}#remove{color:#ffb7a3}#pane{overflow:auto;max-height:66vh;background:#060d0e;margin:9px 0;display:grid;justify-items:center}canvas{width:100%;max-width:116vh;touch-action:none;cursor:crosshair;display:block}#pane.zoom{display:block}#pane.zoom canvas{width:1600px;max-width:none}nav{justify-content:space-between;margin-top:12px}kbd{color:#e7f7f1}#msg{color:#ffd588}label{display:flex;align-items:center;gap:6px}button:focus-visible{outline:2px solid #fee297}
+</style></head>
+<body><main>
+<header><h1>İZGE &nbsp;·&nbsp; Sığır kutularını düzelt</h1><strong id="status"></strong><div class="row"><button id="zoom">1∶1</button><button id="save">JSON kaydet</button></div></header>
+<progress id="bar" value="0" max="50"></progress>
+<p>Her görünen hayvana bir sıkı kutu bırakın. Görünmeyen gövdeyi tahmin etmeyin. Mavi kutular makine önerisidir. Kırık çizgili ek öneriye tıklarsanız kutuya dönüşür. Eksik hayvanı çizmek için <kbd>Shift</kbd> tuşunu basılı tutup sürükleyin.</p>
+<div class="row"><button id="add">Yeni kutu</button><button id="more">Ek öneriler</button><button id="undo">Geri al</button><button id="remove">Sil</button><span id="id">—</span>
+<label>Duruş <select id="posture"><option value="unknown">Belirsiz</option><option value="lying">Yatıyor</option><option value="standing">Ayakta</option></select></label>
+<label>Görünüm <select id="visibility"><option value="unknown">Belirsiz</option><option value="visible">Açık</option><option value="partial">Kısmi</option><option value="severe">Çok örtülü</option></select></label></div>
+<div id="pane"><canvas id="photo" width="1600" height="900" aria-label="Görüntü ve düzenlenebilir kutular"></canvas></div>
+<nav><div class="row"><button id="back">← Önceki</button><button id="next">Sonraki →</button><button id="empty">İlk eksik</button></div><div class="row"><button id="unclear">Kare yetersiz</button><button id="ok">Kutuları kontrol ettim · İlerle</button></div></nav>
+<p id="msg" role="status"></p>
+<small>Taşımak için kutuyu sürükleyin. Seçili kutuyu köşelerinden düzeltin. İç içe kutular arasında <kbd>Tab</kbd> yerine <kbd>K</kbd> ile geçin. <kbd>1</kbd> ayakta, <kbd>2</kbd> yatıyor, <kbd>3</kbd> kısmi, <kbd>⌫</kbd> sil. Değişiklik onayı kaldırır. Onay sadece kutu denetimini ifade eder. Kararsızsanız duruşu belirsiz bırakın. Taslak tarayıcıda ve indirdiğiniz dosyada kalır.</small>
+</main><script>
+"use strict";
+const data=__DATA__,batch="__ID__",names=Object.keys(data),el=id=>document.getElementById(id),c=el("photo"),ctx=c.getContext("2d"),key="izge-boxes-"+batch;
+const clone=v=>JSON.parse(JSON.stringify(v)),blank=()=>Object.fromEntries(names.map(n=>[n,{status:"pending",boxes:clone(data[n].initial)}]));
+let records=blank(),i=0,j=-1,adding=false,more=false,drag=null,stack=[],loaded=false,im=new Image();
+try{let d=JSON.parse(localStorage.getItem(key));if(d&&names.every(n=>Array.isArray(d[n]?.boxes)))records=d}catch{}
+const rec=()=>records[names[i]],boxes=()=>rec().boxes,sel=()=>boxes()[j],dimensions=()=>[c.width,c.height,c.width,c.height],pixels=b=>b.map((v,i)=>v*dimensions()[i]);
+function persist(){try{localStorage.setItem(key,JSON.stringify(records))}catch{el("msg").textContent="Yerel taslak kaydedilemedi. JSON kaydedin."}}
+function savepoint(){stack.push(clone(rec()));if(stack.length>50)stack.shift()}
+function changed(){rec().status="pending";persist();draw()}
+function outline(b,k,color,dash){
+ let [x,y,r,t]=pixels(b);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.setLineDash(dash?[10,8]:[]);ctx.strokeRect(x,y,r-x,t-y);ctx.setLineDash([]);
+ if(k){ctx.font="bold 18px system-ui";ctx.fillStyle=color;ctx.fillRect(x,y,36,24);ctx.fillStyle="#071214";ctx.fillText(k,x+5,y+18)}
+}
+function draw(){
+ const active=sel(),n=names.filter(v=>records[v].status!=="pending").length;
+ el("status").textContent=names[i]+" / "+names.length+" · "+boxes().length+" kutu · "+n+" kare kontrol edildi";el("bar").value=n;
+ el("id").textContent=active?"Kutu "+(j+1):"Seçim yok";
+ el("back").disabled=i===0;el("next").disabled=i===names.length-1;el("empty").disabled=n===names.length;el("undo").disabled=!stack.length;
+ for(let k of ["visibility","posture"]){el(k).disabled=!active;el(k).value=active?active[k]:"unknown"}
+ el("remove").disabled=!active;el("ok").disabled=!loaded;el("unclear").disabled=!loaded;
+ el("more").setAttribute("aria-pressed",more);el("add").setAttribute("aria-pressed",adding);
+ ctx.clearRect(0,0,c.width,c.height);if(!loaded)return;
+ ctx.drawImage(im,0,0);if(more)data[names[i]].extra.forEach(o=>outline(o.box,"","#f7cc73",true));
+ boxes().forEach((o,k)=>{if(k!==j)outline(o.box,String(k+1),o.origin==="machine_unverified"?"#49c6ff":"#87f1b4",false)});
+ if(active){outline(active.box,String(j+1),"#ffdf50",false);ctx.fillStyle="#ffdf50";for(let p of corners(active.box))ctx.fillRect(p[0]-7,p[1]-7,14,14)}
+ if(drag?.next)outline(drag.next,"","#ffdf50",true)
+}
+function go(t){
+ if(t<0||t>=names.length)return;
+ i=t;j=-1;adding=more=loaded=false;drag=null;stack=[];
+ let img=new Image();im=img;img.onload=()=>{if(im!==img)return;c.width=im.naturalWidth;c.height=im.naturalHeight;loaded=true;draw()};
+ img.onerror=()=>{el("msg").textContent="Kare yüklenemedi."};img.src=names[i]+".jpg";draw();
+ el("msg").textContent=({checked:"Bu karenin kutuları kontrol edildi.",insufficient:"Bu kare yetersiz olarak işaretlendi.",pending:"Kare henüz kontrol edilmedi."})[rec().status]
+}
+function corners(b){let [x,y,r,t]=pixels(b);return [[x,y],[r,y],[r,t],[x,t]]}
+function point(e){const z=c.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-z.left)/z.width)),Math.max(0,Math.min(1,(e.clientY-z.top)/z.height))]}
+const hit=([x,y,r,t],p)=>p[0]>=x&&p[0]<=r&&p[1]>=y&&p[1]<=t;
+const newBox=b=>({box:b,posture:"unknown",visibility:"unknown",origin:"manual_edit"});
+c.onpointerdown=e=>{
+ if(!loaded||drag||e.button!==0)return;
+ const p=point(e);c.setPointerCapture(e.pointerId);let k=-1;
+ if(!adding&&!e.shiftKey){
+  if(sel()){let v=corners(sel().box),n=v.findIndex(q=>Math.hypot(q[0]-c.width*p[0],q[1]-c.height*p[1])<16);
+   if(n>=0){let q=v[(n+2)%4];drag={kind:"resize",start:[q[0]/c.width,q[1]/c.height]};return}}
+  if(more){let q=data[names[i]].extra.find(o=>hit(o.box,p));if(q&&!boxes().some(a=>a.box.every((v,l)=>v===q.box[l]))){savepoint();boxes().push(newBox(q.box.slice()));j=boxes().length-1;more=false;changed();return}}
+  if(sel()&&hit(sel().box,p))k=j;else{
+   let rank=Infinity;boxes().forEach((o,l)=>{const [x,y,r,t]=o.box;let size=(r-x)*(t-y);if(hit(o.box,p)&&size<rank){k=l;rank=size}})
+  }
+ }
+ j=k;drag=k>=0?{kind:"move",start:p,original:sel().box.slice()}:{kind:"new",start:p};draw()
+};
+c.onpointermove=e=>{
+ if(!drag)return;let [x,y]=point(e),[u,v]=drag.start;
+ if(drag.kind==="move"){
+  const [a,b,r,t]=drag.original,dx=Math.max(-a,Math.min(1-r,x-u)),dy=Math.max(-b,Math.min(1-t,y-v));
+  drag.next=[a+dx,b+dy,r+dx,t+dy].map(n=>Math.max(0,Math.min(1,n)))
+ }else drag.next=[Math.min(x,u),Math.min(y,v),Math.max(x,u),Math.max(y,v)];
+ draw()
+};
+c.onpointerup=e=>{
+ if(!drag)return;let d=drag;drag=null;adding=false;let b=d.next;
+ if(b&&(b[2]-b[0])*c.width>=5&&(b[3]-b[1])*c.height>=5){
+  savepoint();if(d.kind==="new"){boxes().push(newBox(b));j=boxes().length-1}else{sel().box=b;sel().origin="manual_edit"}changed()
+ }else draw()
+};
+c.onpointercancel=()=>{drag=null;draw()};
+function change(k,v){if(sel()){savepoint();sel()[k]=v;sel().origin="manual_edit";changed()}}
+for(const k of ["posture","visibility"])el(k).onchange=()=>change(k,el(k).value);
+el("remove").onclick=()=>{if(sel()){savepoint();boxes().splice(j,1);j=-1;changed()}};
+el("undo").onclick=()=>{if(stack.length){records[names[i]]=stack.pop();j=-1;persist();draw()}};
+el("add").onclick=()=>{adding=!adding;draw()};el("more").onclick=()=>{more=!more;draw()};
+el("zoom").onclick=()=>el("pane").classList.toggle("zoom");
+el("empty").onclick=()=>go(names.findIndex(n=>records[n].status==="pending"));
+el("back").onclick=()=>go(i-1);el("next").onclick=()=>go(i+1);
+function reviewed(code){if(!loaded)return;rec().status=code;persist();draw();if(i+1<names.length)go(i+1);else el("msg").textContent="Kalan kontrolleri tamamlayıp JSON kaydedin."}
+el("ok").onclick=()=>reviewed("checked");el("unclear").onclick=()=>reviewed("insufficient");
+el("save").onclick=()=>{
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({batch,records})],{type:"application/json"}));a.download="izge-kutu-"+batch+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.tagName==="SELECT"||drag)return;
+ if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1);
+ if(e.key.toLowerCase()==="k"&&boxes().length){j=(j+1)%boxes().length;draw()}
+ if(e.key==="1"||e.key==="2")change("posture",e.key==="1"?"standing":"lying");
+ if(e.key==="3")change("visibility","partial");
+ if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();el("remove").click()}
+});
+go(0)
+</script></body></html>
