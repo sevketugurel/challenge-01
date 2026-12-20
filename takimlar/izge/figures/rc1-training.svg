@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="536" viewBox="0 0 1160 536" role="img" aria-labelledby="title desc">
+<title id="title">İlk on eğitim döneminde kutu kaybı ve mAP50</title><desc id="desc">Eğitim ve doğrulama kutu kayıpları ile eğiticinin bildirdiği mAP50. Puan dizisi aynı dönemler boyunca düzenli artmıyor.</desc>
+<g font-family="Arial, Helvetica, DejaVu Sans, sans-serif">
+<rect x="0.00" y="0.00" width="1160.00" height="536.00" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="38.00" y="32.00" width="6.00" height="66.00" rx="0" fill="#207B68" stroke="none" stroke-width="1.6"/>
+<text x="60.00" y="48.00" font-size="16" fill="#207B68" text-anchor="start" font-weight="700">İZGE    /    RC1     •     04      /      20 ARALIK 2026</text>
+<text x="60.00" y="90.00" font-size="30" fill="#17324D" text-anchor="start" font-weight="700">İlk on eğitim döneminde kutu kaybı ve mAP50</text>
+<text x="60.00" y="124.00" font-size="19" fill="#526D84" text-anchor="start" font-weight="400">YOLO11n   •   On arşivlenmiş dönem   •   Eğitimci ölçümleri   •   Yatay eksen eğitim dönemi</text>
+<line x1="38.00" y1="146.00" x2="1122.00" y2="146.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="92.00" y="185.00" font-size="20" fill="#17324D" text-anchor="start" font-weight="700">Kutu kaybı</text>
+<text x="82.00" y="452.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">0,80</text>
+<line x1="92.00" y1="446.00" x2="515.00" y2="446.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="82.00" y="403.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">1,00</text>
+<line x1="92.00" y1="397.00" x2="515.00" y2="397.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="82.00" y="354.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">1,20</text>
+<line x1="92.00" y1="348.00" x2="515.00" y2="348.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="82.00" y="305.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">1,40</text>
+<line x1="92.00" y1="299.00" x2="515.00" y2="299.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="82.00" y="256.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">1,60</text>
+<line x1="92.00" y1="250.00" x2="515.00" y2="250.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="92.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">1</text>
+<text x="139.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">2</text>
+<text x="186.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">3</text>
+<text x="233.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">4</text>
+<text x="280.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">5</text>
+<text x="327.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">6</text>
+<text x="374.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">7</text>
+<text x="421.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">8</text>
+<text x="468.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">9</text>
+<text x="515.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">10</text>
+<line x1="92.00" y1="218.00" x2="115.00" y2="218.00" stroke="#326AA5" stroke-width="4"/>
+<text x="125.00" y="224.00" font-size="17" fill="#326AA5" text-anchor="start" font-weight="700">Eğitim</text>
+<polyline points="92.00,292.33 139.00,352.33 186.00,364.71 233.00,374.53 280.00,378.02 327.00,384.69 374.00,393.52 421.00,395.66 468.00,400.19 515.00,406.06" stroke="#326AA5" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="92.00" cy="292.33" r="4.5" fill="#326AA5"/>
+<circle cx="139.00" cy="352.33" r="4.5" fill="#326AA5"/>
+<circle cx="186.00" cy="364.71" r="4.5" fill="#326AA5"/>
+<circle cx="233.00" cy="374.53" r="4.5" fill="#326AA5"/>
+<circle cx="280.00" cy="378.02" r="4.5" fill="#326AA5"/>
+<circle cx="327.00" cy="384.69" r="4.5" fill="#326AA5"/>
+<circle cx="374.00" cy="393.52" r="4.5" fill="#326AA5"/>
+<circle cx="421.00" cy="395.66" r="4.5" fill="#326AA5"/>
+<circle cx="468.00" cy="400.19" r="4.5" fill="#326AA5"/>
+<circle cx="515.00" cy="406.06" r="4.5" fill="#326AA5"/>
+<line x1="262.00" y1="218.00" x2="285.00" y2="218.00" stroke="#7856AB" stroke-width="4"/>
+<text x="295.00" y="224.00" font-size="17" fill="#7856AB" text-anchor="start" font-weight="700">Doğrulama</text>
+<polyline points="92.00,337.70 139.00,356.94 186.00,352.21 233.00,372.96 280.00,379.74 327.00,384.65 374.00,375.40 421.00,381.93 468.00,388.18 515.00,390.53" stroke="#7856AB" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="92.00" cy="337.70" r="4.5" fill="#7856AB"/>
+<circle cx="139.00" cy="356.94" r="4.5" fill="#7856AB"/>
+<circle cx="186.00" cy="352.21" r="4.5" fill="#7856AB"/>
+<circle cx="233.00" cy="372.96" r="4.5" fill="#7856AB"/>
+<circle cx="280.00" cy="379.74" r="4.5" fill="#7856AB"/>
+<circle cx="327.00" cy="384.65" r="4.5" fill="#7856AB"/>
+<circle cx="374.00" cy="375.40" r="4.5" fill="#7856AB"/>
+<circle cx="421.00" cy="381.93" r="4.5" fill="#7856AB"/>
+<circle cx="468.00" cy="388.18" r="4.5" fill="#7856AB"/>
+<circle cx="515.00" cy="390.53" r="4.5" fill="#7856AB"/>
+<text x="668.00" y="185.00" font-size="20" fill="#17324D" text-anchor="start" font-weight="700">Eğitici mAP50</text>
+<text x="658.00" y="452.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">0,00</text>
+<line x1="668.00" y1="446.00" x2="1091.00" y2="446.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="658.00" y="403.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">0,15</text>
+<line x1="668.00" y1="397.00" x2="1091.00" y2="397.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="658.00" y="354.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">0,30</text>
+<line x1="668.00" y1="348.00" x2="1091.00" y2="348.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="658.00" y="305.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">0,45</text>
+<line x1="668.00" y1="299.00" x2="1091.00" y2="299.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="658.00" y="256.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">0,60</text>
+<line x1="668.00" y1="250.00" x2="1091.00" y2="250.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="668.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">1</text>
+<text x="715.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">2</text>
+<text x="762.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">3</text>
+<text x="809.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">4</text>
+<text x="856.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">5</text>
+<text x="903.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">6</text>
+<text x="950.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">7</text>
+<text x="997.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">8</text>
+<text x="1044.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">9</text>
+<text x="1091.00" y="475.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">10</text>
+<line x1="668.00" y1="218.00" x2="691.00" y2="218.00" stroke="#207B68" stroke-width="4"/>
+<text x="701.00" y="224.00" font-size="17" fill="#207B68" text-anchor="start" font-weight="700">Kayıtlı mAP50</text>
+<polyline points="668.00,341.69 715.00,380.65 762.00,385.27 809.00,382.67 856.00,353.15 903.00,333.84 950.00,356.53 997.00,324.03 1044.00,323.68 1091.00,306.49" stroke="#207B68" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="668.00" cy="341.69" r="4.5" fill="#207B68"/>
+<circle cx="715.00" cy="380.65" r="4.5" fill="#207B68"/>
+<circle cx="762.00" cy="385.27" r="4.5" fill="#207B68"/>
+<circle cx="809.00" cy="382.67" r="4.5" fill="#207B68"/>
+<circle cx="856.00" cy="353.15" r="4.5" fill="#207B68"/>
+<circle cx="903.00" cy="333.84" r="4.5" fill="#207B68"/>
+<circle cx="950.00" cy="356.53" r="4.5" fill="#207B68"/>
+<circle cx="997.00" cy="324.03" r="4.5" fill="#207B68"/>
+<circle cx="1044.00" cy="323.68" r="4.5" fill="#207B68"/>
+<circle cx="1091.00" cy="306.49" r="4.5" fill="#207B68"/>
+<text x="48.00" y="513.00" font-size="17" fill="#526D84" text-anchor="start" font-weight="400">Kutu kaybı için eksen 0,80’den başlar. Ayrı dedektör ölçümündeki AP50 bu eğriye eklenmedi.</text>
+</g>
+</svg>

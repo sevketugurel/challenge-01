@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="664" viewBox="0 0 1160 664" role="img" aria-labelledby="title desc">
+<title id="title">O1 üzerinde iki dedektör, ortak duruş ve maske yolu</title><desc id="desc">E22 tek bir ızgara, WS5 üç ölçek kullanıyor. C5W her iz için duruş puanı veriyor. SEG18 yalnız altı seçili bölgeye kadar çalışıyor.</desc>
+<g font-family="Arial, Helvetica, DejaVu Sans, sans-serif">
+<rect x="0.00" y="0.00" width="1160.00" height="664.00" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="38.00" y="32.00" width="6.00" height="66.00" rx="0" fill="#207B68" stroke="none" stroke-width="1.6"/>
+<text x="60.00" y="48.00" font-size="16" fill="#207B68" text-anchor="start" font-weight="700">İZGE    /    RC1     •     01      /      20 ARALIK 2026</text>
+<text x="60.00" y="90.00" font-size="30" fill="#17324D" text-anchor="start" font-weight="700">O1 üzerinde iki dedektör, ortak duruş ve maske yolu</text>
+<text x="60.00" y="124.00" font-size="19" fill="#526D84" text-anchor="start" font-weight="400">ONNX şekilleri   •   Tek örnek   •   Kanal × yükseklik × genişlik   •   Çizim şematiktir</text>
+<line x1="38.00" y1="146.00" x2="1122.00" y2="146.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<rect x="42.00" y="173.00" width="200.00" height="76.00" rx="10" fill="#EFF3F6" stroke="#526D84" stroke-width="1.6"/>
+<text x="142.00" y="203.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">D3 · E22</text>
+<text x="142.00" y="230.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">1 × 288 × 512</text>
+<line x1="243.00" y1="211.00" x2="268.00" y2="211.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="262.00,206.00 268.00,211.00 262.00,216.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="270.00" y="173.00" width="208.00" height="76.00" rx="10" fill="#DCECFB" stroke="#326AA5" stroke-width="1.6"/>
+<text x="374.00" y="203.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">10 evrişim</text>
+<text x="374.00" y="230.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">Tek çıkış ızgarası</text>
+<line x1="479.00" y1="211.00" x2="504.00" y2="211.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="498.00,206.00 504.00,211.00 498.00,216.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="506.00" y="173.00" width="209.00" height="76.00" rx="10" fill="#EDE4FB" stroke="#7856AB" stroke-width="1.6"/>
+<text x="610.50" y="203.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">Çıkış</text>
+<text x="610.50" y="230.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">5 × 36 × 64</text>
+<line x1="716.00" y1="211.00" x2="752.00" y2="211.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="746.00,206.00 752.00,211.00 746.00,216.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="42.00" y="272.00" width="200.00" height="76.00" rx="10" fill="#EFF3F6" stroke="#526D84" stroke-width="1.6"/>
+<text x="142.00" y="302.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">WS5 · YOLO11n</text>
+<text x="142.00" y="329.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">3 × 384 × 640</text>
+<line x1="243.00" y1="310.00" x2="268.00" y2="310.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="262.00,305.00 268.00,310.00 262.00,315.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="270.00" y="272.00" width="208.00" height="76.00" rx="10" fill="#DCECFB" stroke="#326AA5" stroke-width="1.6"/>
+<text x="374.00" y="302.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">88 evrişim</text>
+<text x="374.00" y="329.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">Adım 8 / 16 / 32</text>
+<line x1="479.00" y1="310.00" x2="504.00" y2="310.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="498.00,305.00 504.00,310.00 498.00,315.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="506.00" y="272.00" width="209.00" height="76.00" rx="10" fill="#EDE4FB" stroke="#7856AB" stroke-width="1.6"/>
+<text x="610.50" y="302.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">Çıkış</text>
+<text x="610.50" y="329.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">5 × 5040</text>
+<line x1="716.00" y1="310.00" x2="752.00" y2="310.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="746.00,305.00 752.00,310.00 746.00,315.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="754.00" y="173.00" width="160.00" height="175.00" rx="10" fill="#FFF0CC" stroke="#B77916" stroke-width="1.6"/>
+<text x="834.00" y="215.00" font-size="21" fill="#17324D" text-anchor="middle" font-weight="700">Kutu → iz</text>
+<text x="834.00" y="254.00" font-size="18" fill="#17324D" text-anchor="middle" font-weight="400">Zaman</text>
+<text x="834.00" y="278.00" font-size="18" fill="#17324D" text-anchor="middle" font-weight="400">damgalı</text>
+<text x="834.00" y="302.00" font-size="18" fill="#17324D" text-anchor="middle" font-weight="400">eşleme</text>
+<line x1="915.00" y1="211.00" x2="939.00" y2="211.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="933.00,206.00 939.00,211.00 933.00,216.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="941.00" y="173.00" width="178.00" height="76.00" rx="10" fill="#D9F2EA" stroke="#207B68" stroke-width="1.6"/>
+<text x="1030.00" y="203.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">C5W</text>
+<text x="1030.00" y="230.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">1 × 80 × 80</text>
+<line x1="915.00" y1="310.00" x2="939.00" y2="310.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="933.00,305.00 939.00,310.00 933.00,315.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="941.00" y="272.00" width="178.00" height="76.00" rx="10" fill="#D9F2EA" stroke="#207B68" stroke-width="1.6"/>
+<text x="1030.00" y="302.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">SEG18</text>
+<text x="1030.00" y="329.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">1 × 64 × 64</text>
+<line x1="38.00" y1="375.00" x2="1122.00" y2="375.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="42.00" y="410.00" font-size="21" fill="#17324D" text-anchor="start" font-weight="700">SEG18    /    Kodlayıcı ve iki atlama bağlantısı</text>
+<rect x="42.00" y="457.00" width="157.00" height="76.00" rx="10" fill="#DCECFB" stroke="#326AA5" stroke-width="1.6"/>
+<text x="120.50" y="487.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">Evrişim</text>
+<text x="120.50" y="514.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">8 × 64 × 64</text>
+<line x1="200.00" y1="495.00" x2="224.00" y2="495.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="218.00,490.00 224.00,495.00 218.00,500.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="226.00" y="457.00" width="157.00" height="76.00" rx="10" fill="#DCECFB" stroke="#326AA5" stroke-width="1.6"/>
+<text x="304.50" y="487.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">İndirgeme</text>
+<text x="304.50" y="514.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">16 × 32 × 32</text>
+<line x1="384.00" y1="495.00" x2="408.00" y2="495.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="402.00,490.00 408.00,495.00 402.00,500.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="410.00" y="457.00" width="157.00" height="76.00" rx="10" fill="#DCECFB" stroke="#326AA5" stroke-width="1.6"/>
+<text x="488.50" y="487.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">Dar katman</text>
+<text x="488.50" y="514.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">32 × 16 × 16</text>
+<line x1="568.00" y1="495.00" x2="592.00" y2="495.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="586.00,490.00 592.00,495.00 586.00,500.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="594.00" y="457.00" width="157.00" height="76.00" rx="10" fill="#EDE4FB" stroke="#7856AB" stroke-width="1.6"/>
+<text x="672.50" y="487.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">Birleşim</text>
+<text x="672.50" y="514.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">48 × 32 × 32</text>
+<line x1="752.00" y1="495.00" x2="776.00" y2="495.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="770.00,490.00 776.00,495.00 770.00,500.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="778.00" y="457.00" width="157.00" height="76.00" rx="10" fill="#EDE4FB" stroke="#7856AB" stroke-width="1.6"/>
+<text x="856.50" y="487.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">Birleşim</text>
+<text x="856.50" y="514.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">24 × 64 × 64</text>
+<line x1="936.00" y1="495.00" x2="960.00" y2="495.00" stroke="#526D84" stroke-width="2"/>
+<polyline points="954.00,490.00 960.00,495.00 954.00,500.00" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="962.00" y="457.00" width="157.00" height="76.00" rx="10" fill="#D9F2EA" stroke="#207B68" stroke-width="1.6"/>
+<text x="1040.50" y="487.00" font-size="19" fill="#17324D" text-anchor="middle" font-weight="700">Maske</text>
+<text x="1040.50" y="514.00" font-size="17" fill="#17324D" text-anchor="middle" font-weight="400">1 × 64 × 64</text>
+<polyline points="120.00,456.00 120.00,438.00 856.00,438.00 856.00,456.00" stroke="#7856AB" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="304.00,534.00 304.00,557.00 672.00,557.00 672.00,534.00" stroke="#7856AB" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<text x="42.00" y="603.00" font-size="20" fill="#17324D" text-anchor="start" font-weight="700">C5W her izde iki sınıf puanı üretir. SEG18 seçilen kırpım başına bir maske düzlemi verir.</text>
+<text x="42.00" y="634.00" font-size="18" fill="#526D84" text-anchor="start" font-weight="400">Ham kareden doğrudan maske çıkmaz. Tespitte kaçan hayvan, izleyiciye ve maske seçimine ulaşmaz.</text>
+</g>
+</svg>

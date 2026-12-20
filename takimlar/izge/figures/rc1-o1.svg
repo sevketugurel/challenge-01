@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="682" viewBox="0 0 1160 682" role="img" aria-labelledby="title desc">
+<title id="title">O1 CPU süresini hangi aşama belirliyor?</title><desc id="desc">Toplam P95 her karede bağımsız ölçüldü. D3 için duruş, WS5 için dedektör en uzun aşamadır.</desc>
+<g font-family="Arial, Helvetica, DejaVu Sans, sans-serif">
+<rect x="0.00" y="0.00" width="1160.00" height="682.00" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="38.00" y="32.00" width="6.00" height="66.00" rx="0" fill="#207B68" stroke="none" stroke-width="1.6"/>
+<text x="60.00" y="48.00" font-size="16" fill="#207B68" text-anchor="start" font-weight="700">İZGE    /    RC1     •     02      /      20 ARALIK 2026</text>
+<text x="60.00" y="90.00" font-size="30" fill="#17324D" text-anchor="start" font-weight="700">O1 CPU süresini hangi aşama belirliyor?</text>
+<text x="60.00" y="124.00" font-size="19" fill="#526D84" text-anchor="start" font-weight="400">76 kayıtlı kare   •   7 kesit   •   Sıfırdan başlayan zaman ekseni   •   P95 (ms)</text>
+<line x1="38.00" y1="146.00" x2="1122.00" y2="146.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<line x1="238.00" y1="213.00" x2="238.00" y2="606.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="238.00" y="637.00" font-size="17" fill="#526D84" text-anchor="middle" font-weight="400">0</text>
+<line x1="387.20" y1="213.00" x2="387.20" y2="606.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="387.20" y="637.00" font-size="17" fill="#526D84" text-anchor="middle" font-weight="400">200</text>
+<line x1="536.40" y1="213.00" x2="536.40" y2="606.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="536.40" y="637.00" font-size="17" fill="#526D84" text-anchor="middle" font-weight="400">400</text>
+<line x1="685.60" y1="213.00" x2="685.60" y2="606.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="685.60" y="637.00" font-size="17" fill="#526D84" text-anchor="middle" font-weight="400">600</text>
+<line x1="834.80" y1="213.00" x2="834.80" y2="606.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="834.80" y="637.00" font-size="17" fill="#526D84" text-anchor="middle" font-weight="400">800</text>
+<line x1="984.00" y1="213.00" x2="984.00" y2="606.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="984.00" y="637.00" font-size="17" fill="#526D84" text-anchor="middle" font-weight="400">1000</text>
+<rect x="48.00" y="170.00" width="16.00" height="16.00" rx="0" fill="#207B68" stroke="none" stroke-width="1.6"/>
+<text x="76.00" y="185.00" font-size="19" fill="#207B68" text-anchor="start" font-weight="700">D3    •    500 ms üstü 62/76</text>
+<rect x="538.00" y="170.00" width="16.00" height="16.00" rx="0" fill="#326AA5" stroke="none" stroke-width="1.6"/>
+<text x="566.00" y="185.00" font-size="19" fill="#326AA5" text-anchor="start" font-weight="700">WS5    •    500 ms üstü 76/76</text>
+<line x1="611.00" y1="213.00" x2="611.00" y2="606.00" stroke="#B77916" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="48.00" y="248.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="400">PNG okuma</text>
+<rect x="238.00" y="224.00" width="49.05" height="17.00" rx="0" fill="#207B68" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="239.00" font-size="17" fill="#207B68" text-anchor="end" font-weight="700">65,749</text>
+<rect x="238.00" y="247.00" width="45.12" height="17.00" rx="0" fill="#326AA5" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="262.00" font-size="17" fill="#326AA5" text-anchor="end" font-weight="700">60,484</text>
+<text x="48.00" y="313.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="400">Dedektör</text>
+<rect x="238.00" y="289.00" width="88.28" height="17.00" rx="0" fill="#207B68" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="304.00" font-size="17" fill="#207B68" text-anchor="end" font-weight="700">118,340</text>
+<rect x="238.00" y="312.00" width="440.55" height="17.00" rx="0" fill="#326AA5" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="327.00" font-size="17" fill="#326AA5" text-anchor="end" font-weight="700">590,546</text>
+<text x="48.00" y="378.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="400">İzleme</text>
+<rect x="238.00" y="354.00" width="4.71" height="17.00" rx="0" fill="#207B68" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="369.00" font-size="17" fill="#207B68" text-anchor="end" font-weight="700">6,314</text>
+<rect x="238.00" y="377.00" width="3.82" height="17.00" rx="0" fill="#326AA5" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="392.00" font-size="17" fill="#326AA5" text-anchor="end" font-weight="700">5,126</text>
+<text x="48.00" y="443.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="400">Duruş</text>
+<rect x="238.00" y="419.00" width="227.76" height="17.00" rx="0" fill="#207B68" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="434.00" font-size="17" fill="#207B68" text-anchor="end" font-weight="700">305,305</text>
+<rect x="238.00" y="442.00" width="156.45" height="17.00" rx="0" fill="#326AA5" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="457.00" font-size="17" fill="#326AA5" text-anchor="end" font-weight="700">209,723</text>
+<text x="48.00" y="508.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="400">Bölütleme</text>
+<rect x="238.00" y="484.00" width="76.82" height="17.00" rx="0" fill="#207B68" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="499.00" font-size="17" fill="#207B68" text-anchor="end" font-weight="700">102,976</text>
+<rect x="238.00" y="507.00" width="76.83" height="17.00" rx="0" fill="#326AA5" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="522.00" font-size="17" fill="#326AA5" text-anchor="end" font-weight="700">102,988</text>
+<text x="48.00" y="573.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="700">Toplam</text>
+<rect x="238.00" y="549.00" width="445.83" height="17.00" rx="0" fill="#207B68" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="564.00" font-size="17" fill="#207B68" text-anchor="end" font-weight="700">597,632</text>
+<rect x="238.00" y="572.00" width="718.67" height="17.00" rx="0" fill="#326AA5" stroke="none" stroke-width="1.6"/>
+<text x="1103.00" y="587.00" font-size="17" fill="#326AA5" text-anchor="end" font-weight="700">963,362</text>
+<text x="48.00" y="664.00" font-size="17" fill="#526D84" text-anchor="start" font-weight="400">Kesikli çizgi 500 ms referansını gösterir. Aşama yüzdelikleri toplanamaz.</text>
+</g>
+</svg>

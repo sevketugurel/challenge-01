@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="610" viewBox="0 0 1160 610" role="img" aria-labelledby="title desc">
+<title id="title">WS10 küçük kutularda kazanıyor, toplamda geriliyor</title><desc id="desc">Kısmi Teacher kutularına karşı puan taraması ve aynı muhafazakâr oran koşulundaki eşleşmeler. Yargısız tahminlerin gerçek sınıfı bilinmiyor.</desc>
+<g font-family="Arial, Helvetica, DejaVu Sans, sans-serif">
+<rect x="0.00" y="0.00" width="1160.00" height="610.00" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="38.00" y="32.00" width="6.00" height="66.00" rx="0" fill="#207B68" stroke="none" stroke-width="1.6"/>
+<text x="60.00" y="48.00" font-size="16" fill="#207B68" text-anchor="start" font-weight="700">İZGE    /    RC1     •     03      /      20 ARALIK 2026</text>
+<text x="60.00" y="90.00" font-size="30" fill="#17324D" text-anchor="start" font-weight="700">WS10 küçük kutularda kazanıyor, toplamda geriliyor</text>
+<text x="60.00" y="124.00" font-size="19" fill="#526D84" text-anchor="start" font-weight="400">482 kare   •   2685 kısmi referans   •   Bir kutu en fazla bir tahminle eşleşir</text>
+<line x1="38.00" y1="146.00" x2="1122.00" y2="146.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="48.00" y="184.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="700">Muhafazakâr oran (%)</text>
+<text x="652.00" y="184.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="700">Ortak tabanda eşleşme sayısı</text>
+<line x1="92.00" y1="258.00" x2="92.00" y2="508.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<line x1="92.00" y1="508.00" x2="562.00" y2="508.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="92.00" y="536.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">0</text>
+<text x="79.00" y="513.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">0</text>
+<line x1="186.00" y1="258.00" x2="186.00" y2="508.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<line x1="92.00" y1="458.00" x2="562.00" y2="458.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="186.00" y="536.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">20</text>
+<text x="79.00" y="463.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">20</text>
+<line x1="280.00" y1="258.00" x2="280.00" y2="508.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<line x1="92.00" y1="408.00" x2="562.00" y2="408.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="280.00" y="536.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">40</text>
+<text x="79.00" y="413.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">40</text>
+<line x1="374.00" y1="258.00" x2="374.00" y2="508.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<line x1="92.00" y1="358.00" x2="562.00" y2="358.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="374.00" y="536.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">60</text>
+<text x="79.00" y="363.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">60</text>
+<line x1="468.00" y1="258.00" x2="468.00" y2="508.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<line x1="92.00" y1="308.00" x2="562.00" y2="308.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="468.00" y="536.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">80</text>
+<text x="79.00" y="313.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">80</text>
+<line x1="562.00" y1="258.00" x2="562.00" y2="508.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<line x1="92.00" y1="258.00" x2="562.00" y2="258.00" stroke="#D8E3EC" stroke-width="1.5"/>
+<text x="562.00" y="536.00" font-size="16" fill="#526D84" text-anchor="middle" font-weight="400">100</text>
+<text x="79.00" y="263.00" font-size="16" fill="#526D84" text-anchor="end" font-weight="400">100</text>
+<line x1="92.00" y1="369.14" x2="562.00" y2="369.14" stroke="#B77916" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="92.00" y1="220.00" x2="118.00" y2="220.00" stroke="#526D84" stroke-width="4"/>
+<text x="128.00" y="226.00" font-size="18" fill="#526D84" text-anchor="start" font-weight="700">WS5</text>
+<polyline points="92.17,258.00 132.79,296.95 167.80,311.89 201.58,318.76 233.26,325.09 265.12,328.57 294.18,333.42 323.41,336.67 349.84,340.99 372.60,346.41 394.48,351.25 411.98,357.27 428.44,362.70 443.67,367.82 457.50,372.70 470.45,377.25 481.48,381.84 489.36,386.87 495.83,391.72 500.73,396.51 505.11,400.96 509.31,405.01 514.39,408.50 516.31,412.40 519.29,415.75 521.74,418.93 523.84,421.95 525.59,424.80 526.47,427.62 528.04,430.12 529.62,432.44 530.67,434.71 532.59,436.69 533.29,438.74 535.04,440.51 535.57,442.37 536.27,444.10 536.62,445.79 536.97,447.38 537.49,448.87 538.37,450.25" stroke="#526D84" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="442.47" y="365.11" width="8.00" height="8.00" rx="1" fill="#526D84" stroke="#FFFFFF" stroke-width="1.6"/>
+<line x1="237.00" y1="220.00" x2="263.00" y2="220.00" stroke="#326AA5" stroke-width="4"/>
+<text x="273.00" y="226.00" font-size="18" fill="#326AA5" text-anchor="start" font-weight="700">WS9</text>
+<polyline points="92.17,258.00 132.09,295.96 168.85,304.38 203.33,311.22 237.99,314.59 270.37,319.02 297.85,326.18 325.86,330.91 353.69,334.65 378.55,339.24 400.08,344.67 418.11,350.81 435.62,356.21 452.25,361.08 466.07,366.33 477.45,371.74 484.98,377.78 491.46,383.41 497.93,388.44 503.01,393.31 507.21,397.96 512.29,401.91 516.66,405.67 519.29,409.51 521.91,413.06 524.54,416.31 526.64,419.40 528.57,422.30 530.32,425.06 532.07,427.61 533.47,430.04 534.17,432.43 535.22,434.63 536.27,436.68 537.32,438.61 538.02,440.49 538.54,442.31 539.24,444.00 540.29,445.54 540.47,447.12 540.99,448.59" stroke="#326AA5" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="469.08" y="365.09" width="8.00" height="8.00" rx="1" fill="#326AA5" stroke="#FFFFFF" stroke-width="1.6"/>
+<line x1="382.00" y1="220.00" x2="408.00" y2="220.00" stroke="#207B68" stroke-width="4"/>
+<text x="418.00" y="226.00" font-size="18" fill="#207B68" text-anchor="start" font-weight="700">WS10</text>
+<polyline points="92.17,258.00 129.29,307.81 165.17,311.57 199.83,314.78 229.76,322.91 261.10,326.28 289.63,330.93 316.41,335.69 344.94,338.08 371.72,340.91 392.38,346.54 410.76,352.20 426.34,358.27 442.44,363.14 455.40,368.48 469.05,372.90 480.95,377.36 487.78,382.86 496.36,387.26 502.48,391.87 507.74,396.27 512.29,400.43 516.66,404.24 519.11,408.18 522.26,411.64 523.84,415.14 526.12,418.25 528.04,421.18 529.79,423.95 531.54,426.54 532.24,429.13 533.82,431.42 535.04,433.62 536.09,435.72 537.14,437.69 537.67,439.62 538.19,441.45 538.89,443.15 539.42,444.78 540.12,446.33 540.64,447.82" stroke="#207B68" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<rect x="453.50" y="364.84" width="8.00" height="8.00" rx="1" fill="#207B68" stroke="#FFFFFF" stroke-width="1.6"/>
+<text x="326.00" y="570.00" font-size="18" fill="#526D84" text-anchor="middle" font-weight="400">Teacher duyarlılığı (%)</text>
+<text x="660.00" y="229.00" font-size="17" fill="#526D84" text-anchor="start" font-weight="700">Model</text>
+<text x="877.00" y="229.00" font-size="17" fill="#526D84" text-anchor="end" font-weight="700">Tümü</text>
+<text x="984.00" y="229.00" font-size="17" fill="#526D84" text-anchor="end" font-weight="700">Küçük</text>
+<text x="1098.00" y="229.00" font-size="17" fill="#526D84" text-anchor="end" font-weight="700">Yatış</text>
+<rect x="642.00" y="242.00" width="477.00" height="42.00" rx="6" fill="#F3F6F9" stroke="none" stroke-width="1.6"/>
+<text x="660.00" y="273.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="700">WS5</text>
+<text x="877.00" y="273.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">2025</text>
+<text x="984.00" y="273.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">19</text>
+<text x="1098.00" y="273.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">251</text>
+<rect x="642.00" y="289.00" width="477.00" height="42.00" rx="6" fill="#F3F6F9" stroke="none" stroke-width="1.6"/>
+<text x="660.00" y="320.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="700">WS7</text>
+<text x="877.00" y="320.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">1994</text>
+<text x="984.00" y="320.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">28</text>
+<text x="1098.00" y="320.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">249</text>
+<rect x="642.00" y="336.00" width="477.00" height="42.00" rx="6" fill="#F3F6F9" stroke="none" stroke-width="1.6"/>
+<text x="660.00" y="367.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="700">WS8</text>
+<text x="877.00" y="367.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">2112</text>
+<text x="984.00" y="367.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">42</text>
+<text x="1098.00" y="367.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">263</text>
+<rect x="642.00" y="383.00" width="477.00" height="42.00" rx="6" fill="#DCECFB" stroke="none" stroke-width="1.6"/>
+<text x="660.00" y="414.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="700">WS9</text>
+<text x="877.00" y="414.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">2177</text>
+<text x="984.00" y="414.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">45</text>
+<text x="1098.00" y="414.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">253</text>
+<rect x="642.00" y="430.00" width="477.00" height="42.00" rx="6" fill="#D9F2EA" stroke="none" stroke-width="1.6"/>
+<text x="660.00" y="461.00" font-size="19" fill="#17324D" text-anchor="start" font-weight="700">WS10</text>
+<text x="877.00" y="461.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">2088</text>
+<text x="984.00" y="461.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">49</text>
+<text x="1098.00" y="461.00" font-size="20" fill="#17324D" text-anchor="end" font-weight="700">242</text>
+<text x="660.00" y="514.00" font-size="17" fill="#17324D" text-anchor="start" font-weight="700">WS10 − WS9</text>
+<text x="877.00" y="514.00" font-size="20" fill="#B84C39" text-anchor="end" font-weight="700">-89</text>
+<text x="984.00" y="514.00" font-size="20" fill="#207B68" text-anchor="end" font-weight="700">+4</text>
+<text x="1098.00" y="514.00" font-size="20" fill="#B84C39" text-anchor="end" font-weight="700">-11</text>
+<text x="652.00" y="564.00" font-size="18" fill="#526D84" text-anchor="start" font-weight="400">Kesikli taban   ·   2024 / 3644 = %55,543</text>
+</g>
+</svg>
