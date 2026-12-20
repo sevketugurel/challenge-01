@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="406" viewBox="0 0 1100 406" role="img" aria-labelledby="title desc">
+<title id="title">Fusion4 eğitimini 32 turdan 48 tura uzatmanın etkisi</title>
+<desc id="desc">Ek 16 turda eşleşme sayısı 326, küçük kutu eşleşmesi 10 arttı. Eşleşmeyen tahminlerin sayısı da 121 arttı. Sonuçlar 939 eğitim karesinde öğretmenle uyumu ölçüyor ve bağımsız saha doğruluğunu göstermiyor.</desc>
+<g font-family="Helvetica Neue,Arial,DejaVu Sans,sans-serif">
+<rect x="0.00" y="0" width="1100.00" height="406" fill="#FFFFFF"/>
+<rect x="231.00" y="26" width="25.00" height="18" fill="#326AA5"/>
+<text x="267.00" y="44" font-size="24" font-weight="600" text-anchor="start" fill="#17324D">Kesinlik</text>
+<rect x="435.00" y="26" width="25.00" height="18" fill="#207B68"/>
+<text x="471.00" y="44" font-size="24" font-weight="600" text-anchor="start" fill="#17324D">Duyarlılık</text>
+<text x="827.00" y="44" font-size="23" font-weight="600" text-anchor="middle" fill="#17324D">Pay / payda</text>
+<text x="1005.00" y="44" font-size="23" font-weight="600" text-anchor="middle" fill="#17324D">Küçük kutu</text>
+<line x1="219.00" y1="78" x2="219.00" y2="306" stroke="#63788F" stroke-width="1.5"/>
+<text x="219.00" y="338" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">0</text>
+<line x1="315.00" y1="78" x2="315.00" y2="306" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="315.00" y="338" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">20</text>
+<line x1="411.00" y1="78" x2="411.00" y2="306" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="411.00" y="338" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">40</text>
+<line x1="507.00" y1="78" x2="507.00" y2="306" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="507.00" y="338" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">60</text>
+<line x1="603.00" y1="78" x2="603.00" y2="306" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="603.00" y="338" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">80</text>
+<line x1="699.00" y1="78" x2="699.00" y2="306" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="699.00" y="338" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">100</text>
+<line x1="219.00" y1="306" x2="699.00" y2="306" stroke="#63788F" stroke-width="1.5"/>
+<text x="459.00" y="380" font-size="25" font-weight="600" text-anchor="middle" fill="#17324D">Öğretmen kutularıyla uyum (%)</text>
+<text x="195.00" y="143" font-size="25" font-weight="600" text-anchor="end" fill="#17324D">32 tur</text>
+<rect x="219.00" y="103.0" width="312.33" height="26" fill="#326AA5"/>
+<rect x="536.33" y="102.5" width="103.70" height="27" fill="#FFFFFF"/>
+<text x="543.33" y="124" font-size="23" font-weight="600" text-anchor="start" fill="#17324D">%65,07</text>
+<text x="827.00" y="124" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">3.025 / 4.649</text>
+<rect x="219.00" y="141.0" width="279.34" height="26" fill="#207B68"/>
+<rect x="503.34" y="140.5" width="103.70" height="27" fill="#FFFFFF"/>
+<text x="510.34" y="162" font-size="23" font-weight="600" text-anchor="start" fill="#17324D">%58,20</text>
+<text x="827.00" y="162" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">3.025 / 5.198</text>
+<text x="1005.00" y="143" font-size="23" font-weight="600" text-anchor="middle" fill="#17324D">113 / 189</text>
+<line x1="20.00" y1="192" x2="1075.00" y2="192" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="195.00" y="257" font-size="25" font-weight="600" text-anchor="end" fill="#17324D">48 tur</text>
+<rect x="219.00" y="217.0" width="315.64" height="26" fill="#326AA5"/>
+<rect x="539.64" y="216.5" width="103.70" height="27" fill="#FFFFFF"/>
+<text x="546.64" y="238" font-size="23" font-weight="600" text-anchor="start" fill="#17324D">%65,76</text>
+<text x="827.00" y="238" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">3.351 / 5.096</text>
+<rect x="219.00" y="255.0" width="309.44" height="26" fill="#207B68"/>
+<rect x="533.44" y="254.5" width="103.70" height="27" fill="#FFFFFF"/>
+<text x="540.44" y="276" font-size="23" font-weight="600" text-anchor="start" fill="#17324D">%64,47</text>
+<text x="827.00" y="276" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">3.351 / 5.198</text>
+<text x="1005.00" y="257" font-size="23" font-weight="600" text-anchor="middle" fill="#17324D">123 / 189</text>
+</g>
+</svg>

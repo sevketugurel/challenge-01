@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="554" viewBox="0 0 1100 554" xml:lang="tr" role="img" aria-labelledby="title desc">
+<title id="title">Bölge tabanlı segmentasyon ağında atlama bağlantıları</title><desc id="desc">Yerel Mask ağı gri kırpımı 64×64 piksele ölçeklenmiş olarak alır. Her mavi blok 3×3 evrişim, yığın normalleştirme ve ReLU dizisini iki kez uygular. d bloğu 16 + 32 kanalı 16 kanala, e bloğu 8 + 16 kanalı 8 kanala indirir. Son 1×1 evrişim piksel başına tek bir ham maske puanı verir.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Helvetica Neue, Arial, DejaVu Sans, sans-serif" font-size="18" fill="#17324D" text-anchor="middle">
+<rect x="34" y="85" width="78" height="78" fill="#EFF3F6" fill-opacity="0.95" stroke="#63788F" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="47,85 47,163" fill="none" stroke="#63788F" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="34,98 112,98" fill="none" stroke="#63788F" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="60,85 60,163" fill="none" stroke="#63788F" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="34,111 112,111" fill="none" stroke="#63788F" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="73,85 73,163" fill="none" stroke="#63788F" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="34,124 112,124" fill="none" stroke="#63788F" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="86,85 86,163" fill="none" stroke="#63788F" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="34,137 112,137" fill="none" stroke="#63788F" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="99,85 99,163" fill="none" stroke="#63788F" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="34,150 112,150" fill="none" stroke="#63788F" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<text x="73" y="30" font-weight="700" font-size="19" text-anchor="middle" fill="#17324D">Gri bölge</text>
+<text x="73" y="55" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">1 × 64 × 64</text>
+<rect x="193" y="81.4" width="78" height="78" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="187" y="85" width="78" height="78" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="181" y="88.6" width="78" height="78" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="226" y="30" font-weight="700" font-size="19" text-anchor="middle" fill="#326AA5">Blok a</text>
+<text x="226" y="55" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">8 × 64 × 64</text>
+<rect x="359.5" y="244.3" width="57" height="57" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="353.5" y="247.9" width="57" height="57" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="347.5" y="251.5" width="57" height="57" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="341.5" y="255.1" width="57" height="57" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="335.5" y="258.7" width="57" height="57" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="376" y="196" font-weight="700" font-size="19" text-anchor="middle" fill="#326AA5">Blok b</text>
+<text x="376" y="221" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">16 × 32 × 32</text>
+<rect x="527" y="404.2" width="40" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="521" y="407.8" width="40" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="515" y="411.4" width="40" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="509" y="415" width="40" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="503" y="418.6" width="40" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="497" y="422.2" width="40" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="491" y="425.8" width="40" height="40" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="529" y="360" font-weight="700" font-size="19" text-anchor="middle" fill="#326AA5">Blok c</text>
+<text x="529" y="385" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">32 × 16 × 16</text>
+<rect x="724.5" y="244.3" width="57" height="57" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="718.5" y="247.9" width="57" height="57" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="712.5" y="251.5" width="57" height="57" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="706.5" y="255.1" width="57" height="57" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="700.5" y="258.7" width="57" height="57" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="822" y="196" font-weight="700" font-size="19" text-anchor="middle" fill="#326AA5">Blok d</text>
+<text x="822" y="221" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">16 × 32 × 32</text>
+<rect x="845" y="81.4" width="78" height="78" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="839" y="85" width="78" height="78" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="833" y="88.6" width="78" height="78" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="878" y="30" font-weight="700" font-size="19" text-anchor="middle" fill="#326AA5">Blok e</text>
+<text x="878" y="55" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">8 × 64 × 64</text>
+<rect x="988" y="85" width="78" height="78" fill="#D9F2EA" fill-opacity="0.95" stroke="#207B68" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1001,85 1001,163" fill="none" stroke="#207B68" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="988,98 1066,98" fill="none" stroke="#207B68" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="1014,85 1014,163" fill="none" stroke="#207B68" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="988,111 1066,111" fill="none" stroke="#207B68" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="1027,85 1027,163" fill="none" stroke="#207B68" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="988,124 1066,124" fill="none" stroke="#207B68" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="1040,85 1040,163" fill="none" stroke="#207B68" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="988,137 1066,137" fill="none" stroke="#207B68" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="1053,85 1053,163" fill="none" stroke="#207B68" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<polyline points="988,150 1066,150" fill="none" stroke="#207B68" stroke-width="0.9" stroke-opacity="0.35" stroke-linejoin="round"/>
+<text x="1027" y="30" font-weight="700" font-size="19" text-anchor="middle" fill="#207B68">Conv 1×1</text>
+<text x="1027" y="55" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">1 × 64 × 64</text>
+<polyline points="120,124 165,124" fill="none" stroke="#17324D" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M172 124 l-11 -5 l0 10 Z" fill="#17324D"/>
+<polyline points="929,124 973,124" fill="none" stroke="#207B68" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M980 124 l-11 -5 l0 10 Z" fill="#207B68"/>
+<polyline points="226,176 226,280 320,280" fill="none" stroke="#B77916" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M327 280 l-11 -5 l0 10 Z" fill="#B77916"/>
+<polyline points="376,324 376,435 476,435" fill="none" stroke="#B77916" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M483 435 l-11 -5 l0 10 Z" fill="#B77916"/>
+<polyline points="577,435 615,435 615,309" fill="none" stroke="#326AA5" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M615 302 l-5 11 l10 0 Z" fill="#326AA5"/>
+<polyline points="741,236 741,153" fill="none" stroke="#326AA5" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M741 146 l-5 11 l10 0 Z" fill="#326AA5"/>
+<text x="1027" y="192" font-weight="700" font-size="17" text-anchor="middle" fill="#207B68">Maske puanı</text>
+<polyline points="278,124 712,124" fill="none" stroke="#7856AB" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M719 124 l-11 -5 l0 10 Z" fill="#7856AB"/>
+<text x="509.5" y="109" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">Atlama a · 8 kanal</text>
+<circle cx="741" cy="124" r="16" fill="#EDE4FB" stroke="#7856AB" stroke-width="2"/>
+<text x="741" y="130" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">C</text>
+<polyline points="762,124 817,124" fill="none" stroke="#17324D" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M824 124 l-11 -5 l0 10 Z" fill="#17324D"/>
+<text x="713" y="155" font-weight="400" font-size="17" text-anchor="end" fill="#7856AB">8 + 16 = 24</text>
+<polyline points="424,280 586,280" fill="none" stroke="#7856AB" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M593 280 l-11 -5 l0 10 Z" fill="#7856AB"/>
+<text x="519.5" y="265" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">Atlama b · 16 kanal</text>
+<circle cx="615" cy="280" r="16" fill="#EDE4FB" stroke="#7856AB" stroke-width="2"/>
+<text x="615" y="286" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">C</text>
+<polyline points="636,280 685,280" fill="none" stroke="#17324D" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M692 280 l-11 -5 l0 10 Z" fill="#17324D"/>
+<text x="587" y="311" font-weight="400" font-size="17" text-anchor="end" fill="#7856AB">16 + 32 = 48</text>
+<polyline points="25,492 1075,492" fill="none" stroke="#CAD6E0" stroke-width="1.3" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="43" y="512.6" width="16" height="16" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="39" y="515" width="16" height="16" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="35" y="517.4" width="16" height="16" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="73" y="529" font-weight="400" font-size="18" text-anchor="start" fill="#17324D">2 × (Conv + BN + ReLU)</text>
+<polyline points="374,523 396,523" fill="none" stroke="#B77916" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M403 523 l-11 -5 l0 10 Z" fill="#B77916"/>
+<text x="415" y="529" font-weight="400" font-size="18" text-anchor="start" fill="#17324D">Maks. havuz 2×2</text>
+<polyline points="643,523 665,523" fill="none" stroke="#326AA5" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M672 523 l-11 -5 l0 10 Z" fill="#326AA5"/>
+<text x="684" y="529" font-weight="400" font-size="18" text-anchor="start" fill="#17324D">Büyütme 2×</text>
+<circle cx="868" cy="523" r="16" fill="#EDE4FB" stroke="#7856AB" stroke-width="2"/>
+<text x="868" y="529" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">C</text>
+<text x="894" y="529" font-weight="400" font-size="18" text-anchor="start" fill="#17324D">Kanal birleştirme</text>
+</g></svg>

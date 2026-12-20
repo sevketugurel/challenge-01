@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="578" viewBox="0 0 1100 578" xml:lang="tr" role="img" aria-labelledby="title desc">
+<title id="title">YOLO11n dedektöründe üç ölçekli özellik piramidi</title><desc id="desc">Yerel araştırma modelinde 3×384×640 giriş, omurganın ilk dört modülünden sonra 4. modüle ulaşır. Yukarı örnekleme ve adımlı evrişimler üç ölçek arasında bilgi taşır. C düğümleri kanalları birleştirir. 16, 19 ve 22 numaralı modüller sırasıyla 3.840, 960 ve 240 konum üretir. Detect çıkışı tek sınıf için 1×5×5.040 boyutundadır. Düzlem etiketleri kanal × yükseklik × genişlik sırasındadır.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Helvetica Neue, Arial, DejaVu Sans, sans-serif" font-size="18" fill="#17324D" text-anchor="middle">
+<text x="144.0" y="36" font-weight="700" font-size="20" text-anchor="middle" fill="#17324D">Omurga</text>
+<polyline points="25,51 263,51" fill="none" stroke="#CAD6E0" stroke-width="1.4" stroke-opacity="1" stroke-linejoin="round"/>
+<text x="427.0" y="36" font-weight="700" font-size="20" text-anchor="middle" fill="#17324D">Yukarı örnekleme</text>
+<polyline points="286,51 568,51" fill="none" stroke="#CAD6E0" stroke-width="1.4" stroke-opacity="1" stroke-linejoin="round"/>
+<text x="744.0" y="36" font-weight="700" font-size="20" text-anchor="middle" fill="#17324D">Aşağı örnekleme</text>
+<polyline points="592,51 896,51" fill="none" stroke="#CAD6E0" stroke-width="1.4" stroke-opacity="1" stroke-linejoin="round"/>
+<text x="997.5" y="36" font-weight="700" font-size="20" text-anchor="middle" fill="#17324D">Detect · 23</text>
+<polyline points="920,51 1075,51" fill="none" stroke="#CAD6E0" stroke-width="1.4" stroke-opacity="1" stroke-linejoin="round"/>
+<polyline points="82,186 82,265" fill="none" stroke="#B77916" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M82 272 l5 -11 l-10 0 Z" fill="#B77916"/>
+<text x="105" y="230" font-weight="400" font-size="17" text-anchor="start" fill="#17324D">Conv · 5</text>
+<polyline points="82,342 82,426" fill="none" stroke="#B77916" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M82 433 l5 -11 l-10 0 Z" fill="#B77916"/>
+<text x="105" y="380" font-weight="400" font-size="17" text-anchor="start" fill="#17324D">Conv · 7 → C3k2 · 8</text>
+<text x="105" y="404" font-weight="400" font-size="17" text-anchor="start" fill="#17324D">SPPF · 9</text>
+<polyline points="149,144 315,144" fill="none" stroke="#7856AB" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M322 144 l-11 -5 l0 10 Z" fill="#7856AB"/>
+<polyline points="362,144 386,144" fill="none" stroke="#17324D" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M393 144 l-11 -5 l0 10 Z" fill="#17324D"/>
+<polyline points="149,307 315,307" fill="none" stroke="#7856AB" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M322 307 l-11 -5 l0 10 Z" fill="#7856AB"/>
+<polyline points="362,307 386,307" fill="none" stroke="#17324D" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M393 307 l-11 -5 l0 10 Z" fill="#17324D"/>
+<polyline points="143,465 661,465" fill="none" stroke="#7856AB" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M668 465 l-11 -5 l0 10 Z" fill="#7856AB"/>
+<circle cx="342" cy="465" r="4" fill="#7856AB" stroke="none" stroke-width="2"/>
+<polyline points="342,465 342,335" fill="none" stroke="#326AA5" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M342 328 l-5 11 l10 0 Z" fill="#326AA5"/>
+<polyline points="456,271 456,223 342,223 342,172" fill="none" stroke="#326AA5" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M342 165 l-5 11 l10 0 Z" fill="#326AA5"/>
+<text x="356" y="393" font-weight="700" font-size="17" text-anchor="start" fill="#326AA5">2× · 11</text>
+<text x="356" y="208" font-weight="700" font-size="17" text-anchor="start" fill="#326AA5">2× · 14</text>
+<polyline points="516,144 905,144" fill="none" stroke="#17324D" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M912 144 l-11 -5 l0 10 Z" fill="#17324D"/>
+<circle cx="690" cy="144" r="4" fill="#17324D" stroke="none" stroke-width="2"/>
+<polyline points="690,144 690,279" fill="none" stroke="#B77916" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M690 286 l5 -11 l-10 0 Z" fill="#B77916"/>
+<text x="705" y="226" font-weight="400" font-size="17" text-anchor="start" fill="#17324D">Conv · 17</text>
+<polyline points="514,307 662,307" fill="none" stroke="#7856AB" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M669 307 l-11 -5 l0 10 Z" fill="#7856AB"/>
+<polyline points="788,342 788,384 690,384 690,437" fill="none" stroke="#B77916" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M690 444 l5 -11 l-10 0 Z" fill="#B77916"/>
+<text x="705" y="412" font-weight="400" font-size="17" text-anchor="start" fill="#17324D">Conv · 20</text>
+<polyline points="711,307 724,307" fill="none" stroke="#17324D" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M731 307 l-11 -5 l0 10 Z" fill="#17324D"/>
+<polyline points="845,307 905,307" fill="none" stroke="#17324D" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M912 307 l-11 -5 l0 10 Z" fill="#17324D"/>
+<polyline points="711,465 724,465" fill="none" stroke="#17324D" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M731 465 l-11 -5 l0 10 Z" fill="#17324D"/>
+<polyline points="845,465 905,465" fill="none" stroke="#17324D" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M912 465 l-11 -5 l0 10 Z" fill="#17324D"/>
+<circle cx="342" cy="144" r="16" fill="#EDE4FB" stroke="#7856AB" stroke-width="2"/>
+<text x="342" y="150" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">C</text>
+<text x="319" y="176" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">15</text>
+<circle cx="342" cy="307" r="16" fill="#EDE4FB" stroke="#7856AB" stroke-width="2"/>
+<text x="342" y="313" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">C</text>
+<text x="319" y="339" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">12</text>
+<circle cx="690" cy="307" r="16" fill="#EDE4FB" stroke="#7856AB" stroke-width="2"/>
+<text x="690" y="313" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">C</text>
+<text x="667" y="339" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">18</text>
+<circle cx="690" cy="465" r="16" fill="#EDE4FB" stroke="#7856AB" stroke-width="2"/>
+<text x="690" y="471" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">C</text>
+<text x="667" y="497" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">21</text>
+<rect x="49" y="112" width="86" height="52" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="44" y="115" width="86" height="52" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="39" y="118" width="86" height="52" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="34" y="121" width="86" height="52" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="29" y="124" width="86" height="52" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="217" y="106" font-weight="700" font-size="18" text-anchor="middle" fill="#326AA5">C3k2 · 4</text>
+<text x="217" y="131" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">128×48×80</text>
+<rect x="59" y="281" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="54" y="284" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="49" y="287" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="44" y="290" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="39" y="293" width="66" height="40" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="217" y="269" font-weight="700" font-size="18" text-anchor="middle" fill="#326AA5">C3k2 · 6</text>
+<text x="217" y="294" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">128×24×40</text>
+<rect x="74" y="442" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="69" y="445" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="64" y="448" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="59" y="451" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="54" y="454" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="49" y="457" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="44" y="460" width="46" height="28" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="217" y="427" font-weight="700" font-size="18" text-anchor="middle" fill="#326AA5">C2PSA · 10</text>
+<text x="217" y="452" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">256×12×20</text>
+<rect x="418" y="115" width="86" height="52" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="413" y="118" width="86" height="52" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="408" y="121" width="86" height="52" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="583" y="106" font-weight="700" font-size="18" text-anchor="middle" fill="#326AA5">C3k2 · 16</text>
+<text x="583" y="131" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">64×48×80</text>
+<rect x="433" y="281" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="428" y="284" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="423" y="287" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="418" y="290" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="413" y="293" width="66" height="40" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="583" y="269" font-weight="700" font-size="18" text-anchor="middle" fill="#326AA5">C3k2 · 13</text>
+<text x="583" y="294" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">128×24×40</text>
+<rect x="765" y="281" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="760" y="284" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="755" y="287" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="750" y="290" width="66" height="40" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="745" y="293" width="66" height="40" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="885" y="240" font-weight="700" font-size="18" text-anchor="middle" fill="#326AA5">C3k2 · 19</text>
+<text x="885" y="265" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">128×24×40</text>
+<rect x="780" y="442" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="775" y="445" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="770" y="448" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="765" y="451" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="760" y="454" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="755" y="457" width="46" height="28" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="750" y="460" width="46" height="28" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="885" y="398" font-weight="700" font-size="18" text-anchor="middle" fill="#326AA5">C3k2 · 22</text>
+<text x="885" y="423" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">256×12×20</text>
+<rect x="924" y="112" width="149" height="64" rx="4" fill="#D9F2EA" stroke="#207B68" stroke-width="1.7"/>
+<text x="998" y="139" font-weight="700" font-size="18" text-anchor="middle" fill="#207B68">P3 · adım 8</text>
+<text x="998" y="163" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">3.840 konum</text>
+<rect x="924" y="275" width="149" height="64" rx="4" fill="#D9F2EA" stroke="#207B68" stroke-width="1.7"/>
+<text x="998" y="302" font-weight="700" font-size="18" text-anchor="middle" fill="#207B68">P4 · adım 16</text>
+<text x="998" y="326" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">960 konum</text>
+<rect x="924" y="433" width="149" height="64" rx="4" fill="#D9F2EA" stroke="#207B68" stroke-width="1.7"/>
+<text x="998" y="460" font-weight="700" font-size="18" text-anchor="middle" fill="#207B68">P5 · adım 32</text>
+<text x="998" y="484" font-weight="400" font-size="18" text-anchor="middle" fill="#17324D">240 konum</text>
+<polyline points="25,518 1075,518" fill="none" stroke="#CAD6E0" stroke-width="1.3" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="39" y="538.6" width="16" height="16" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="35" y="541" width="16" height="16" fill="#DCECFB" fill-opacity="0.72" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="31" y="543.4" width="16" height="16" fill="#DCECFB" fill-opacity="0.95" stroke="#326AA5" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="69" y="555" font-weight="400" font-size="18" text-anchor="start" fill="#17324D">Özellik haritası</text>
+<polyline points="274,549 296,549" fill="none" stroke="#326AA5" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M303 549 l-11 -5 l0 10 Z" fill="#326AA5"/>
+<text x="315" y="555" font-weight="400" font-size="18" text-anchor="start" fill="#17324D">En yakın komşu · 2×</text>
+<polyline points="554,549 576,549" fill="none" stroke="#B77916" stroke-width="2.6" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M583 549 l-11 -5 l0 10 Z" fill="#B77916"/>
+<text x="595" y="555" font-weight="400" font-size="18" text-anchor="start" fill="#17324D">Evrişim 3×3 · adım 2</text>
+<circle cx="866" cy="549" r="16" fill="#EDE4FB" stroke="#7856AB" stroke-width="2"/>
+<text x="866" y="555" font-weight="700" font-size="17" text-anchor="middle" fill="#7856AB">C</text>
+<text x="892" y="555" font-weight="400" font-size="18" text-anchor="start" fill="#17324D">Kanal birleştirme</text>
+</g></svg>

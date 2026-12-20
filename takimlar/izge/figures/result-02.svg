@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="389" viewBox="0 0 1100 389" role="img" aria-labelledby="title desc">
+<title id="title">Aday kare ve kutu sayılarının birikimli değişimi</title>
+<desc id="desc">MED-SCOPE-18 aşamasında 42 kare ve 525 kutu eklendi. Son satır önceki kayıtları da içeriyor ve toplam 246 kare ile 2.552 kutuya ulaşıyor. Aday havuzundaki karelerin tam kare eğitimi için ayrıca onaylanması gerekiyor.</desc>
+<g font-family="Helvetica Neue,Arial,DejaVu Sans,sans-serif">
+<rect x="0.00" y="0" width="1100.00" height="389" fill="#FFFFFF"/>
+<text x="421.00" y="42" font-size="26" font-weight="600" text-anchor="middle" fill="#17324D">Aday kare</text>
+<line x1="273.00" y1="70" x2="273.00" y2="331" stroke="#63788F" stroke-width="1.5"/>
+<text x="273.00" y="363" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">0</text>
+<line x1="373.33" y1="70" x2="373.33" y2="331" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="373.33" y="363" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">100</text>
+<line x1="473.67" y1="70" x2="473.67" y2="331" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="473.67" y="363" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">200</text>
+<line x1="574.00" y1="70" x2="574.00" y2="331" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="574.00" y="363" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">300</text>
+<line x1="273.00" y1="331" x2="574.00" y2="331" stroke="#63788F" stroke-width="1.5"/>
+<text x="249.00" y="121" font-size="24" font-weight="600" text-anchor="end" fill="#17324D">MEDIUM17</text>
+<rect x="273.00" y="95.5" width="198.66" height="35" fill="#326AA5"/>
+<rect x="476.66" y="98.5" width="62.75" height="29" fill="#FFFFFF"/>
+<text x="483.66" y="121" font-size="25" font-weight="600" text-anchor="start" fill="#17324D">198</text>
+<text x="249.00" y="207" font-size="24" font-weight="600" text-anchor="end" fill="#17324D">MED-SCOPE-18</text>
+<rect x="273.00" y="181.5" width="240.80" height="35" fill="#326AA5"/>
+<rect x="518.80" y="184.5" width="62.75" height="29" fill="#FFFFFF"/>
+<text x="525.80" y="207" font-size="25" font-weight="600" text-anchor="start" fill="#17324D">240</text>
+<text x="249.00" y="293" font-size="24" font-weight="600" text-anchor="end" fill="#17324D">Sonraki MED kaydı</text>
+<rect x="273.00" y="267.5" width="246.82" height="35" fill="#326AA5"/>
+<rect x="524.82" y="270.5" width="62.75" height="29" fill="#FFFFFF"/>
+<text x="531.82" y="293" font-size="25" font-weight="600" text-anchor="start" fill="#17324D">246</text>
+<text x="838.00" y="42" font-size="26" font-weight="600" text-anchor="middle" fill="#17324D">Kutu</text>
+<line x1="690.00" y1="70" x2="690.00" y2="331" stroke="#63788F" stroke-width="1.5"/>
+<text x="690.00" y="363" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">0</text>
+<line x1="790.33" y1="70" x2="790.33" y2="331" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="790.33" y="363" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">1.000</text>
+<line x1="890.67" y1="70" x2="890.67" y2="331" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="890.67" y="363" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">2.000</text>
+<line x1="991.00" y1="70" x2="991.00" y2="331" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="991.00" y="363" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">3.000</text>
+<line x1="690.00" y1="331" x2="991.00" y2="331" stroke="#63788F" stroke-width="1.5"/>
+<rect x="690.00" y="95.5" width="196.55" height="35" fill="#207B68"/>
+<rect x="891.55" y="98.5" width="95.25" height="29" fill="#FFFFFF"/>
+<text x="898.55" y="121" font-size="25" font-weight="600" text-anchor="start" fill="#17324D">1.959</text>
+<rect x="690.00" y="181.5" width="249.23" height="35" fill="#207B68"/>
+<rect x="944.23" y="184.5" width="95.25" height="29" fill="#FFFFFF"/>
+<text x="951.23" y="207" font-size="25" font-weight="600" text-anchor="start" fill="#17324D">2.484</text>
+<rect x="690.00" y="267.5" width="256.05" height="35" fill="#207B68"/>
+<rect x="951.05" y="270.5" width="95.25" height="29" fill="#FFFFFF"/>
+<text x="958.05" y="293" font-size="25" font-weight="600" text-anchor="start" fill="#17324D">2.552</text>
+</g>
+</svg>

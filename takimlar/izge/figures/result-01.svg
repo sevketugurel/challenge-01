@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="542" viewBox="0 0 1100 542" role="img" aria-labelledby="title desc">
+<title id="title">Conv4 duruş sınıflandırmasının karışıklık matrisi</title>
+<desc id="desc">Satır oranlarıyla renklendirilen matriste Conv4, 500 kırpımın 418’inde duruşu doğru sınıflandırdı. Yatan 222 hayvanın 77’sini ayakta gösterdiği için yatış duyarlılığı %65,32’de kaldı. Kırpım testi tam karede hayvan bulma başarısını ölçmüyor.</desc>
+<g font-family="Helvetica Neue,Arial,DejaVu Sans,sans-serif">
+<rect x="0.00" y="0" width="1100.00" height="542" fill="#FFFFFF"/>
+<text x="562.00" y="38" font-size="28" font-weight="600" text-anchor="middle" fill="#17324D">Modelin tahmini</text>
+<text x="156.00" y="91" font-size="26" font-weight="600" text-anchor="middle" fill="#17324D">Kaynak etiketi</text>
+<text x="948.00" y="91" font-size="25" font-weight="600" text-anchor="middle" fill="#17324D">Satır oranı</text>
+<text x="434.00" y="91" font-size="26" font-weight="400" text-anchor="middle" fill="#17324D">Ayakta</text>
+<text x="271.00" y="208" font-size="30" font-weight="600" text-anchor="end" fill="#17324D">Ayakta</text>
+<text x="271.00" y="245" font-size="24" font-weight="400" text-anchor="end" fill="#17324D">n = 278</text>
+<rect x="308.00" y="114" width="252.00" height="200" fill="#183551"/>
+<text x="434.00" y="215" font-size="58" font-weight="700" text-anchor="middle" fill="#FFFFFF">273</text>
+<text x="434.00" y="264" font-size="30" font-weight="400" text-anchor="middle" fill="#FFFFFF">%98,20</text>
+<rect x="564.00" y="114" width="252.00" height="200" fill="#D7E8F8"/>
+<text x="690.00" y="215" font-size="58" font-weight="700" text-anchor="middle" fill="#17324D">5</text>
+<text x="690.00" y="264" font-size="30" font-weight="400" text-anchor="middle" fill="#17324D">%1,80</text>
+<text x="690.00" y="91" font-size="26" font-weight="400" text-anchor="middle" fill="#17324D">Yatıyor</text>
+<text x="271.00" y="412" font-size="30" font-weight="600" text-anchor="end" fill="#17324D">Yatıyor</text>
+<text x="271.00" y="449" font-size="24" font-weight="400" text-anchor="end" fill="#17324D">n = 222</text>
+<rect x="308.00" y="318" width="252.00" height="200" fill="#7AA1C9"/>
+<text x="434.00" y="419" font-size="58" font-weight="700" text-anchor="middle" fill="#17324D">77</text>
+<text x="434.00" y="468" font-size="30" font-weight="400" text-anchor="middle" fill="#17324D">%34,68</text>
+<rect x="564.00" y="318" width="252.00" height="200" fill="#2E6399"/>
+<text x="690.00" y="419" font-size="58" font-weight="700" text-anchor="middle" fill="#FFFFFF">145</text>
+<text x="690.00" y="468" font-size="30" font-weight="400" text-anchor="middle" fill="#FFFFFF">%65,32</text>
+<defs><linearGradient id="izge-result-01-ramp" x2="0%" y2="100%"><stop offset="0%" stop-color="#17324D"/><stop offset="40%" stop-color="#326AA5"/><stop offset="100%" stop-color="#DCECFB"/></linearGradient></defs>
+<rect x="876.00" y="114" width="38.00" height="400" fill="url(#izge-result-01-ramp)"/>
+<text x="930.00" y="123" font-size="24" font-weight="400" text-anchor="start" fill="#17324D">%100</text>
+<text x="930.00" y="223" font-size="24" font-weight="400" text-anchor="start" fill="#17324D">%75</text>
+<text x="930.00" y="323" font-size="24" font-weight="400" text-anchor="start" fill="#17324D">%50</text>
+<text x="930.00" y="423" font-size="24" font-weight="400" text-anchor="start" fill="#17324D">%25</text>
+<text x="930.00" y="523" font-size="24" font-weight="400" text-anchor="start" fill="#17324D">%0</text>
+</g>
+</svg>

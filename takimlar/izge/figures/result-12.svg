@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340" role="img" aria-labelledby="title desc">
+<title id="title">İki O1 kartında Conv4 ile kırpım işleme süresi</title>
+<desc id="desc">Aynı 500 kırpımda işlemci gecikmesinin 95. yüzdelik değeri birinci kartta 14,62 ms, ikinci kartta 14,68 ms oldu. 0,06 ms fark tek başına bir hız üstünlüğü göstermiyor. Ayrı videonun tam kare süresi bu karşılaştırmaya katılmadı.</desc>
+<g font-family="Helvetica Neue,Arial,DejaVu Sans,sans-serif">
+<rect x="0.00" y="0" width="1100.00" height="340" fill="#FFFFFF"/>
+<line x1="271.00" y1="36" x2="271.00" y2="242" stroke="#63788F" stroke-width="1.5"/>
+<text x="271.00" y="274" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">0</text>
+<line x1="354.25" y1="36" x2="354.25" y2="242" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="354.25" y="274" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">2</text>
+<line x1="437.50" y1="36" x2="437.50" y2="242" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="437.50" y="274" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">4</text>
+<line x1="520.75" y1="36" x2="520.75" y2="242" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="520.75" y="274" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">6</text>
+<line x1="604.00" y1="36" x2="604.00" y2="242" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="604.00" y="274" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">8</text>
+<line x1="687.25" y1="36" x2="687.25" y2="242" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="687.25" y="274" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">10</text>
+<line x1="770.50" y1="36" x2="770.50" y2="242" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="770.50" y="274" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">12</text>
+<line x1="853.75" y1="36" x2="853.75" y2="242" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="853.75" y="274" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">14</text>
+<line x1="937.00" y1="36" x2="937.00" y2="242" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="937.00" y="274" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">16</text>
+<line x1="271.00" y1="242" x2="937.00" y2="242" stroke="#63788F" stroke-width="1.5"/>
+<text x="604.00" y="316" font-size="25" font-weight="600" text-anchor="middle" fill="#17324D">Kırpım başına P95 gecikmesi (ms)</text>
+<text x="247.00" y="96" font-size="25" font-weight="600" text-anchor="end" fill="#17324D">Birinci O1 kartı</text>
+<rect x="271.00" y="67.0" width="608.56" height="40" fill="#326AA5"/>
+<rect x="884.56" y="72.0" width="98.50" height="30" fill="#FFFFFF"/>
+<text x="891.56" y="95" font-size="26" font-weight="600" text-anchor="start" fill="#17324D">14,62</text>
+<text x="247.00" y="199" font-size="25" font-weight="600" text-anchor="end" fill="#17324D">İkinci O1 kartı</text>
+<rect x="271.00" y="170.0" width="611.05" height="40" fill="#207B68"/>
+<rect x="887.05" y="175.0" width="98.50" height="30" fill="#FFFFFF"/>
+<text x="894.05" y="198" font-size="26" font-weight="600" text-anchor="start" fill="#17324D">14,68</text>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="443" viewBox="0 0 1100 443" role="img" aria-labelledby="title desc">
+<title id="title">İki eğitim sırasında B0 ile uyuşmazlık</title>
+<desc id="desc">En az bir adayın B0 ile uyuşmadığı kırpım sayısı ilk eğitim sırasında 1.975, ikinci sırada 1.972 oldu. RegNetX ve RegNetY her iki sırada da aynı 1.952 kırpımda B0’ın tersini söyledi. Bağımsız etiketler olmadan bu karşıtlığın hangi modelin hatası olduğunu bilemiyoruz.</desc>
+<g font-family="Helvetica Neue,Arial,DejaVu Sans,sans-serif">
+<rect x="0.00" y="0" width="1100.00" height="443" fill="#FFFFFF"/>
+<line x1="335.00" y1="36" x2="335.00" y2="345" stroke="#63788F" stroke-width="1.5"/>
+<text x="335.00" y="377" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">0</text>
+<line x1="526.29" y1="36" x2="526.29" y2="345" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="526.29" y="377" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">1.000</text>
+<line x1="717.59" y1="36" x2="717.59" y2="345" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="717.59" y="377" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">2.000</text>
+<line x1="908.88" y1="36" x2="908.88" y2="345" stroke="#D9E2EC" stroke-width="1.5"/>
+<text x="908.88" y="377" font-size="22" font-weight="400" text-anchor="middle" fill="#17324D">3.000</text>
+<line x1="335.00" y1="345" x2="937.00" y2="345" stroke="#63788F" stroke-width="1.5"/>
+<text x="636.00" y="419" font-size="25" font-weight="600" text-anchor="middle" fill="#17324D">B0 ile uyuşmayan kırpım sayısı</text>
+<text x="311.00" y="96" font-size="25" font-weight="600" text-anchor="end" fill="#17324D">İlk eğitim sırası</text>
+<rect x="335.00" y="67.0" width="377.80" height="40" fill="#326AA5"/>
+<rect x="717.80" y="72.0" width="233.70" height="30" fill="#FFFFFF"/>
+<text x="724.80" y="95" font-size="26" font-weight="600" text-anchor="start" fill="#17324D">1.975 / 3.147</text>
+<text x="311.00" y="199" font-size="25" font-weight="600" text-anchor="end" fill="#17324D">İkinci eğitim sırası</text>
+<rect x="335.00" y="170.0" width="377.23" height="40" fill="#207B68"/>
+<rect x="717.23" y="175.0" width="233.70" height="30" fill="#FFFFFF"/>
+<text x="724.23" y="198" font-size="26" font-weight="600" text-anchor="start" fill="#17324D">1.972 / 3.147</text>
+<text x="311.00" y="302" font-size="25" font-weight="600" text-anchor="end" fill="#17324D">Dört kararın tümü</text>
+<rect x="335.00" y="273.0" width="373.40" height="40" fill="#7856AB"/>
+<rect x="713.40" y="278.0" width="233.70" height="30" fill="#FFFFFF"/>
+<text x="720.40" y="301" font-size="26" font-weight="600" text-anchor="start" fill="#17324D">1.952 / 3.147</text>
+</g>
+</svg>
